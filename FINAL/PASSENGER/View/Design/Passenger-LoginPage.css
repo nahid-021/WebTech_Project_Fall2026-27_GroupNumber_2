@@ -66,10 +66,6 @@ body {
     background-color: #0077B6;
 }
 
-#usernameError, #passwordError {
-    color: red;
-    font-size: 12px;
-}
 
 .register {
     margin-top: 20px;
@@ -85,4 +81,34 @@ body {
     color: #0077B6;
     font-weight: bold;
     text-decoration: underline;
+}
+
+
+.remember {
+    margin-top: 15px;
+    text-align: left;
+}
+
+.remember input {
+    width: auto;
+    height: auto;
+    margin-right: 5px;
+}
+
+.remember label {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: normal;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.message {
+    color: red;
+    font-size: 14px;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
 }

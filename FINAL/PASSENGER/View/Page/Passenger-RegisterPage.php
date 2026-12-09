@@ -121,7 +121,7 @@ require_once __DIR__ . "/../../Controller/RegistrationController.php";
 
         <div class="login">
             <p>Already have an account?</p>
-            <a href="Passenger-LoginPage.html">Login</a>
+            <a href="Passenger-LoginPage.php">Login</a>
         </div>
 
     </div>
