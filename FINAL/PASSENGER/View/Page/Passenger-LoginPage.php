@@ -8,7 +8,6 @@ require_once __DIR__ . "/../../Controller/LoginController.php";
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="../Design/Passenger-LoginPage.css">
-    <script src="../JS/Passenger-LoginPage.js"></script>
     <title>Login</title>
 </head>
 
@@ -20,7 +19,7 @@ require_once __DIR__ . "/../../Controller/LoginController.php";
 
         <h2>BusSheba Login</h2>
 
-        <form method="post" action="" onsubmit="return collect_data()">
+        <form method="post" action="">
 
             <div class="login-form">
 

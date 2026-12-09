@@ -152,7 +152,7 @@ if($NameError == "" && $GenderError == "" && $AgeError == "" && $EmailError == "
     }
     else if($db->createUser($Name, $Gender, $Age, $Email, $Username, $Password))
     {
-        header("Location: Passenger-LoginPage.html");
+        header("Location: Passenger-LoginPage.php");
         exit();
     }
     else

@@ -4,11 +4,11 @@ require_once __DIR__ . "/../Model/db.php";
 
 session_start();
 
-// Already logged in -> go to Passenger Home Page
+
 
 if(!empty($_SESSION["loged_in"]))
 {
-    header("Location: Passenger-HomePage.php");
+    header("Location: Passenger-HomePage.html");
     exit();
 }
 
@@ -50,7 +50,7 @@ function validatePassword(string $Password): string
 }
 
 
-// Initialize Variables
+
 
 $UserName = "";
 $Password = "";
@@ -62,7 +62,7 @@ $Message = "";
 $Remember = false;
 
 
-// Check Remember Me Cookie
+
 
 if(isset($_COOKIE["remember_user"]))
 {
@@ -71,7 +71,7 @@ if(isset($_COOKIE["remember_user"]))
 }
 
 
-// Check Form Submission
+
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
@@ -105,7 +105,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
             if($Remember)
             {
-                setcookie("remember_user", $UserName, time() + (86400 * 30), "/");
+                setcookie("remember_user", $UserName, time() + 3600, "/");
             }
             else
             {
