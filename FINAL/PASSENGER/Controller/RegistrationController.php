@@ -1,5 +1,5 @@
 <?php
-// require_once __DIR__ . "/../Model/db.php";
+require_once __DIR__ . "/../Model/db.php";
 
 function validateName(string $Name): string
 {
@@ -140,8 +140,26 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         $PasswordError = validatePassword($Password);
         $ConfirmPasswordError = validateConfirmPassword($Password, $ConfirmPassword);
 
-        if($NameError == "" && $GenderError == "" && $AgeError == "" && $EmailError == "" && $UsernameError == "" && $PasswordError == "" && $ConfirmPasswordError == "")
-            {
-                // Registration Successful
-            }
+        
+                
+if($NameError == "" && $GenderError == "" && $AgeError == "" && $EmailError == "" && $UsernameError == "" && $PasswordError == "" && $ConfirmPasswordError == "")
+{
+    $db = new Database();
+
+    if($db->userExist($Username, $Email))
+    {
+        $UsernameError = "*Username or Email Already Exists";
+    }
+    else if($db->createUser($Name, $Gender, $Age, $Email, $Username, $Password))
+    {
+        header("Location: Passenger-LoginPage.html");
+        exit();
+    }
+    else
+    {
+        $UsernameError = "*Failed for Registration";
+    }
+}
+
+            
     }
