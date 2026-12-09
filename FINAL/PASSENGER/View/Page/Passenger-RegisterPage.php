@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/../Controller/RegistrationController.php";
+require_once __DIR__ . "/../../Controller/RegistrationController.php";
 ?>
 
 <!DOCTYPE html>
@@ -15,7 +15,7 @@ require_once __DIR__ . "/../Controller/RegistrationController.php";
 
     <div class="register-section">
 
-        <img src="../Assets/logo.jpg" class="logo">
+        <img src="../../Assets/logo.jpg" class="logo">
         <h2>BusSheba Registration</h2>
 
         <form method="post" action="" novalidate>
