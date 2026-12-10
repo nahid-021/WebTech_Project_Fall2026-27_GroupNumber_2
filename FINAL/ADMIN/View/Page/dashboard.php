@@ -15,15 +15,16 @@
             </div>
 
             <div class="topnav">
-                <a href="dashboard.html" class="active"> Dashboard </a>
-                <a href="timetable.html"> Timetable </a>
-                <a href="buses.html"> buses </a>
-                <a href="staff.html"> Staff </a>
-                <a href="fares.html"> Fares </a>
-                <a href="login.html"> Logout </a>
+                <a href="dashboard.php" class="active"> Dashboard </a>
+                <a href="timetable.php"> Timetable </a>
+                <a href="buses.php"> buses </a>
+                <a href="staff.php"> Staff </a>
+                <a href="fares.php"> Fares </a>
+                <a href="logout.php"> Logout </a>
             </div>
 
             <br>
+
 
             <fieldset>
                 <legend> Today's Summary </legend>

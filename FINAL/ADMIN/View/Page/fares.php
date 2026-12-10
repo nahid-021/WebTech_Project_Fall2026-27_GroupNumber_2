@@ -16,12 +16,12 @@
             </div>
 
             <div class="topnav">
-                <a href="dashboard.html"> Dashboard </a>
-                <a href="timetable.html"> Timetable </a>
-                <a href="buses.html"> Buses </a>
-                <a href="staff.html"> Staff </a>
-                <a href="fares.html" class="active"> Fares </a>
-                <a href="login.html"> Logout </a>
+                <a href="dashboard.php"> Dashboard </a>
+                <a href="timetable.php"> Timetable </a>
+                <a href="buses.php"> Buses </a>
+                <a href="staff.php"> Staff </a>
+                <a href="fares.php" class="active"> Fares </a>
+                <a href="login.php"> Logout </a>
             </div>
 
             <br>
