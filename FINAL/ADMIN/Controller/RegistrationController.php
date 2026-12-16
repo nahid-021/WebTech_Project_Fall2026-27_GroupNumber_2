@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/../Model/db.php";
 
 function validateName(string $Name): string
 {
@@ -177,7 +178,20 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
     if($NameError == "" && $EmailError == "" && $PhoneError == "" && $DOBError == "" && $GenderError == "" && $AddressError == "" && $EmployeeError == "" && $DesignationError == "" && $UserNameError == "" && $PasswordError == "" && $ConfirmError == "" && $TermsError == "")
     {
-        header("Location: Login.php");
-        exit();
+        $db = new Database();
+
+        if($db->userExist($UserName, $Email, $EmployeeId))
+        {
+            $Message = "* Username, email or employee ID already exists";
+        }
+        else if($db->createUser($Name, $Email, $Phone, $DOB, $Gender, $Address, $EmployeeId, $Designation, $UserName, $Password))
+        {
+            header("Location: login.php");
+            exit();
+        }
+        else
+        {
+            $Message = "* Registration failed. Please try again";
+        }
     }
 }

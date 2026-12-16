@@ -94,7 +94,7 @@ require_once __DIR__ . "/../../Controller/RegistrationController.php";
 
                     <tr>
                         <td> <label for="Password"> Password </label> </td>
-                        <td> <input type="password" id="Password" name="Password" placeholder="At least 6 characters">
+                        <td> <input type="password" id="Password" name="Password" placeholder="At least 4 characters">
                              <p> <?php echo $PasswordError; ?> </p> </td>
                     </tr>
 
@@ -116,7 +116,7 @@ require_once __DIR__ . "/../../Controller/RegistrationController.php";
         </form>
 
         <div>
-            Already have an account? <a href="Login.php"> Sign in </a>
+            Already have an account? <a href="login.php"> Sign in </a>
         </div>
 
     </body>
