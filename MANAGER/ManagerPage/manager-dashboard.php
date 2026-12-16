@@ -1,4 +1,18 @@
+<?php
 
+session_start();
+
+if (!isset($_SESSION["user_id"]) ||
+    ($_SESSION["userRole"] ?? "") != "Manager")
+{
+
+    header("Location: Manager-Login.php");
+
+    exit();
+
+}
+
+?>
 <!DOCTYPE html>
 <html lang="en-US">
 
@@ -28,9 +42,14 @@
 
         <div class="right-nav">
 
-            <button class="signout" id="signout">
-                Sign Out
-            </button>
+            <form action="../../Controller/LogoutController.php"
+      method="POST">
+
+    <button type="submit" class="signout">
+        Sign Out
+    </button>
+
+</form>
 
             <div class="manager-profile">
                 <span class="profile-icon">M</span>

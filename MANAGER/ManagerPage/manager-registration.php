@@ -1,4 +1,17 @@
+<?php
 
+session_start();
+
+if (isset($_SESSION["registerError"]))
+{
+    echo '<p style="color:red;">'
+        . htmlspecialchars($_SESSION["registerError"])
+        . '</p>';
+
+    unset($_SESSION["registerError"]);
+}
+
+?>
 <!DOCTYPE html>
 <html lang="en-US">
 
@@ -48,7 +61,9 @@
                 Fill in the information below to register.
             </p>
 
-            <form id="registrationForm">
+           <form id="registrationForm"
+      action="../CONTROLLER/RegistrationController.php"
+      method="POST">
 
                 <label for="fullName">Full Name:</label>
 
@@ -152,9 +167,9 @@
                 
 
                 <p class="login-link">
-                    Already have an account?
-                    <a href="login.html">Login Now</a>
-                </p>
+    Already have an account?
+    <a href="Manager-Login.php">Login Now</a>
+</p>
 
             </form>
 
@@ -172,7 +187,7 @@
 
     </div>
 
-    <script src="../Manager.js/manager-registration.js"></script>
+     <script src="../Managers/manager-registration.js"></script>
 
 </body>
 </html>

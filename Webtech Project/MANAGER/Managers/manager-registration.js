@@ -73,6 +73,6 @@ registrationForm.addEventListener("submit", function(event) {
 
     
 
-    window.location.href = "login.html";
+    
 
 });

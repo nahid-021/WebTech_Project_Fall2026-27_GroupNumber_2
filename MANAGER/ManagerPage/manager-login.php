@@ -1,3 +1,10 @@
+<?php
+
+session_start();
+
+$rememberEmail = $_COOKIE["remember_user"] ?? "";
+
+?>
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
@@ -45,7 +52,32 @@
                 Enter your information below to login.
             </p>
 
-            <form onsubmit="return collect_data()">
+            <?php
+
+if (isset($_SESSION["registerSuccess"]))
+{
+    echo '<p style="color:green;">'
+        . htmlspecialchars($_SESSION["registerSuccess"])
+        . '</p>';
+
+    unset($_SESSION["registerSuccess"]);
+}
+
+
+if (isset($_SESSION["loginError"]))
+{
+    echo '<p style="color:red;">'
+        . htmlspecialchars($_SESSION["loginError"])
+        . '</p>';
+
+    unset($_SESSION["loginError"]);
+}
+
+?>
+
+           <form action="../CONTROLLER/LoginController.php"
+      method="POST"
+      onsubmit="return collect_data()">
 
                 
                 <div class="form-group">
@@ -53,11 +85,13 @@
                     <label for="ManagerEmail">Manager Email Address:</label>
 
                     <input
-                        type="email"
-                        id="ManagerEmail"
-                        name="ManagerEmail"
-                        placeholder="Enter your manager email"
-                    >
+    type="email"
+    id="ManagerEmail"
+    name="ManagerEmail"
+    placeholder="Enter your manager email"
+    value="<?php echo htmlspecialchars($rememberEmail); ?>"
+    required
+>
 
                     <span id="EmailError" class="error"></span>
 
@@ -91,13 +125,27 @@
                 </div>
 
 
+
                 
                 <div class="extra-options">
 
                     <label>
-                        <input type="checkbox" id="RememberMe">
-                        Remember Me
-                    </label>
+
+    <input type="checkbox"
+           id="RememberMe"
+           name="RememberMe"
+           value="1"
+           <?php
+           if ($rememberEmail != "")
+           {
+               echo "checked";
+           }
+           ?>
+    >
+
+    Remember Me
+
+</label>
 
                     <a href="Manager-Forgot-Password.html">
                         Forgot Password?
@@ -116,9 +164,9 @@
                 <p class="register-link">
                     Don't have a manager account?
 
-                    <a href="Manager-Registration.html">
-                        Register Now
-                    </a>
+                    <a href="Manager-Registration.php">
+    Register Now
+</a>
                 </p>
 
                 <p id="LoginMessage"></p>
@@ -140,6 +188,6 @@
     </footer>
 
 
-    <script src="../Managers/manager-login.js"></script>
+    <script src="../Manager.js/manager-login.js"></script>
 </body>
 </html>
