@@ -142,6 +142,184 @@ class Database
         $row = $result->fetch_row();
         return $row[0];
     }
+
+
+
+public function addDriverAvailability($driver_id, $date, $status, $shift, $note)
+{
+    $sql = "INSERT INTO driver_availability
+            (driver_id, schedule_date, status, shift, note)
+            VALUES (?, ?, ?, ?, ?)";
+
+    $stmt = $this->conn->prepare($sql);
+
+    $stmt->bind_param(
+        "issss",
+        $driver_id,
+        $date,
+        $status,
+        $shift,
+        $note
+    );
+
+    $success = $stmt->execute();
+    $stmt->close();
+
+    return $success;
 }
 
+
+public function getDriverAvailability($driver_id)
+{
+    $sql = "SELECT availability_id, schedule_date, status, shift, note
+            FROM driver_availability
+            WHERE driver_id = ?
+            ORDER BY schedule_date DESC";
+
+    $stmt = $this->conn->prepare($sql);
+
+    if (!$stmt) {
+        die("SQL Error: " . $this->conn->error);
+    }
+
+    $stmt->bind_param("i", $driver_id);
+
+    $stmt->execute();
+
+    $stmt->bind_result(
+        $id,
+        $date,
+        $status,
+        $shift,
+        $note
+    );
+
+    $schedules = [];
+
+    while ($stmt->fetch())
+    {
+        $schedules[] = [
+            "availability_id" => $id,
+            "schedule_date" => $date,
+            "status" => $status,
+            "shift" => $shift,
+            "note" => $note
+        ];
+    }
+
+    $stmt->close();
+
+    return $schedules;
+}
+
+
+public function deleteDriverAvailability($availability_id, $driver_id)
+{
+    $sql = "DELETE FROM driver_availability
+            WHERE availability_id = ? AND driver_id = ?";
+
+    $stmt = $this->conn->prepare($sql);
+
+    $stmt->bind_param("ii", $availability_id, $driver_id);
+
+    $success = $stmt->execute();
+
+    $stmt->close();
+
+    return $success;
+}
+
+// ================= SAFETY REPORTS =================
+
+public function addSafetyReport(
+    $driver_id,
+    $report_date,
+    $report_type,
+    $description,
+    $safety_issues
+)
+{
+    $sql = "INSERT INTO safety_reports
+            (driver_id, report_date, report_type, description, safety_issues)
+            VALUES (?, ?, ?, ?, ?)";
+
+    $stmt = $this->conn->prepare($sql);
+
+    $stmt->bind_param(
+        "issss",
+        $driver_id,
+        $report_date,
+        $report_type,
+        $description,
+        $safety_issues
+    );
+
+    $success = $stmt->execute();
+
+    $stmt->close();
+
+    return $success;
+}
+
+
+public function getSafetyReports($driver_id)
+{
+    $sql = "SELECT report_id, report_date, report_type,
+                   description, safety_issues
+            FROM safety_reports
+            WHERE driver_id = ?
+            ORDER BY report_date DESC";
+
+    $stmt = $this->conn->prepare($sql);
+
+    if (!$stmt) {
+        die("SQL Error: " . $this->conn->error);
+    }
+
+    $stmt->bind_param("i", $driver_id);
+
+    $stmt->execute();
+
+    $stmt->bind_result(
+        $report_id,
+        $report_date,
+        $report_type,
+        $description,
+        $safety_issues
+    );
+
+    $reports = [];
+
+    while ($stmt->fetch())
+    {
+        $reports[] = [
+            "report_id" => $report_id,
+            "report_date" => $report_date,
+            "report_type" => $report_type,
+            "description" => $description,
+            "safety_issues" => $safety_issues
+        ];
+    }
+
+    $stmt->close();
+
+    return $reports;
+}
+
+public function deleteSafetyReport($report_id, $driver_id)
+{
+    $sql = "DELETE FROM safety_reports
+            WHERE report_id = ? AND driver_id = ?";
+
+    $stmt = $this->conn->prepare($sql);
+
+    $stmt->bind_param("ii", $report_id, $driver_id);
+
+    $success = $stmt->execute();
+
+    $stmt->close();
+
+    return $success;
+}
+}
 ?>
