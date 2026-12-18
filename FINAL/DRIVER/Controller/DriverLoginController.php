@@ -6,7 +6,7 @@ session_start();
 
 
 
-// Login page khullei (Sign Out chapleo) purono login muche jabe
+
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "GET")
 {
     $_SESSION = array();
@@ -120,7 +120,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                 setcookie("remember_driver", "", time() - 3600, "/");
             }
 
-            header("Location: dashboard.html");
+            header("Location: dashboard.php");
             exit();
         }
         else

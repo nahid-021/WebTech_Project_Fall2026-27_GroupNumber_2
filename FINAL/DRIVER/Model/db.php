@@ -411,6 +411,45 @@ public function getTotalExpense($driver_id)
     return $total ?? 0;
 }
 
+
+// ================= DRIVER DASHBOARD =================
+
+public function getDriverProfile($driver_id)
+{
+    $sql = "SELECT driver_id, name, phone, email, username FROM drivers WHERE driver_id = ?";
+    $stmt = $this->conn->prepare($sql);
+    $stmt->bind_param("i", $driver_id);
+    $stmt->execute();
+    $driver = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+    return $driver;
+}
+
+
+public function profileExists($driver_id, $email, $phone)
+{
+    $sql = "SELECT driver_id FROM drivers WHERE (email = ? OR phone = ?) AND driver_id != ?";
+    $stmt = $this->conn->prepare($sql);
+    $stmt->bind_param("ssi", $email, $phone, $driver_id);
+    $stmt->execute();
+    $stmt->store_result();
+    $exist = $stmt->num_rows() > 0;
+    $stmt->close();
+    return $exist;
+}
+
+
+public function updateDriverProfile($driver_id, $name, $email, $phone)
+{
+    $sql = "UPDATE drivers SET name = ?, email = ?, phone = ? WHERE driver_id = ?";
+    $stmt = $this->conn->prepare($sql);
+    $stmt->bind_param("sssi", $name, $email, $phone, $driver_id);
+    $success = $stmt->execute();
+    $stmt->close();
+    return $success;
+}
+
 }
 ?>
+
 

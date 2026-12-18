@@ -24,7 +24,7 @@ require_once __DIR__ . "/../../Controller/ExpenseManagementController.php";
 
             </div>
 
-            <a href="dashboard.html">Dashboard</a>
+            <a href="dashboard.php">Dashboard</a>
 
             <a href="avaibalityStatus.php">Availability Status</a>
 

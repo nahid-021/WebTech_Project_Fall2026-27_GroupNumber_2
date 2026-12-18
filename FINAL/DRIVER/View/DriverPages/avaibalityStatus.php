@@ -27,7 +27,7 @@ require_once __DIR__ . "/../../Controller/AvailabilityStatusController.php";
 
         </div>
 
-        <a href="dashboard.html">Dashboard</a>
+        <a href="dashboard.php">Dashboard</a>
 
         <a href="avaibalityStatus.php" class="active">Availability Status</a>
 

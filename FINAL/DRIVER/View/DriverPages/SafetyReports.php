@@ -22,7 +22,7 @@ require_once __DIR__ ."/../../Controller/SafetyReportsController.php";
             <img src="../../Asset/logo.png" class="logo">
             BusSheba
             </div>
-            <a href="dashboard.html" >Dashboard</a>
+            <a href="dashboard.php" >Dashboard</a>
             <a href="avaibalityStatus.php">Availability Status</a>
             <a href="SafetyReports.php" class = "active">Safety Reports</a>
             <a href="TripHistory.html">Trip History</a>
