@@ -5,7 +5,7 @@ require_once __DIR__ . "/../../Controller/RegistrationController.php";
 <html lang="en-US">
     <head>
         <meta charset="UTF-8">
-        <link rel="stylesheet" href="../Design/Style.css">
+        <link rel="stylesheet" href="../Design/style.css">
         <title> Create Account </title>
     </head>
 
@@ -29,8 +29,8 @@ require_once __DIR__ . "/../../Controller/RegistrationController.php";
 
                     <tr>
                         <td> <label for="Email"> Email </label> </td>
-                        <td> <input type="email" id="Email" name="Email" placeholder="Enter your email" value="<?php echo htmlspecialchars($Email); ?>">
-                             <p> <?php echo $EmailError; ?> </p> </td>
+                        <td> <input type="email" id="Email" name="Email" placeholder="Enter your email" value="<?php echo htmlspecialchars($Email); ?>" oninput="CheckField('Email', 'Email', 'emailresponse')">
+                             <p id="emailresponse"> <?php echo $EmailError; ?> </p> </td>
                     </tr>
 
                     <tr>
@@ -65,8 +65,8 @@ require_once __DIR__ . "/../../Controller/RegistrationController.php";
                 <table>
                     <tr>
                         <td> <label for="EmployeeID"> Employee ID </label> </td>
-                        <td> <input type="text" id="EmployeeID" name="EmployeeID" placeholder="Example: EMP-1024" value="<?php echo htmlspecialchars($EmployeeId); ?>">
-                             <p> <?php echo $EmployeeError; ?> </p> </td>
+                        <td> <input type="text" id="EmployeeID" name="EmployeeID" placeholder="Example: EMP-1024" value="<?php echo htmlspecialchars($EmployeeId); ?>" oninput="CheckField('EmployeeID', 'EmployeeID', 'employeeresponse')">
+                             <p id="employeeresponse"> <?php echo $EmployeeError; ?> </p> </td>
                     </tr>
 
                     <tr>
@@ -88,13 +88,13 @@ require_once __DIR__ . "/../../Controller/RegistrationController.php";
                 <table>
                     <tr>
                         <td> <label for="UserName"> Username </label> </td>
-                        <td> <input type="text" id="UserName" name="UserName" placeholder="Choose a username" value="<?php echo htmlspecialchars($UserName); ?>">
-                             <p> <?php echo $UserNameError; ?> </p> </td>
+                        <td> <input type="text" id="UserName" name="UserName" placeholder="Choose a username" value="<?php echo htmlspecialchars($UserName); ?>" oninput="CheckField('UserName', 'UserName', 'userresponse')">
+                             <p id="userresponse"> <?php echo $UserNameError; ?> </p> </td>
                     </tr>
 
                     <tr>
                         <td> <label for="Password"> Password </label> </td>
-                        <td> <input type="password" id="Password" name="Password" placeholder="At least 4 characters">
+                        <td> <input type="password" id="Password" name="Password" placeholder="At least 6 characters">
                              <p> <?php echo $PasswordError; ?> </p> </td>
                     </tr>
 
@@ -119,5 +119,6 @@ require_once __DIR__ . "/../../Controller/RegistrationController.php";
             Already have an account? <a href="login.php"> Sign in </a>
         </div>
 
+        <script src="../JS/CheckUser.js"></script>
     </body>
 </html>

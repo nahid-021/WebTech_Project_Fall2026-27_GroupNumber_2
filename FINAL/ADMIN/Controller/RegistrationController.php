@@ -7,9 +7,9 @@ function validateName(string $Name): string
     {
         return "* Please enter your full name";
     }
-    if(strlen($Name) < 5)
+    if(strlen($Name) < 6 || strlen($Name) > 100)
     {
-        return "* Name must be at least 5 characters";
+        return "* Name must be between 6 and 100 characters";
     }
     return "";
 }
@@ -20,7 +20,7 @@ function validateEmail(string $Email): string
     {
         return "* Please enter your email";
     }
-    if(!filter_var($Email, FILTER_VALIDATE_EMAIL))
+    if(!filter_var($Email, FILTER_VALIDATE_EMAIL) || strlen($Email) > 100)
     {
         return "* Please enter the email in the correct format";
     }
@@ -33,9 +33,9 @@ function validatePhone(string $Phone): string
     {
         return "* Please enter your phone number";
     }
-    if(!preg_match("/^(?:\+88|88)?01[3-9]\d{8}$/", $Phone))
+    if(!preg_match("/^01\d{9}$/", $Phone))
     {
-        return "* Enter a valid Bangladeshi number (e.g. 01712345678 or +8801712345678)";
+        return "* Phone must be 11 digits and start with 01";
     }
     return "";
 }
@@ -45,6 +45,15 @@ function validateDOB(string $DOB): string
     if($DOB == "")
     {
         return "* Please select your date of birth";
+    }
+    $parts = explode("-", $DOB);
+    if(count($parts) != 3 || !checkdate((int)$parts[1], (int)$parts[2], (int)$parts[0]))
+    {
+        return "* Please enter a valid date of birth";
+    }
+    if(strtotime($DOB) > strtotime("-18 years"))
+    {
+        return "* You must be at least 18 years old";
     }
     return "";
 }
@@ -68,6 +77,10 @@ function validateAddress(string $Address): string
     {
         return "* Please enter your address";
     }
+    if(strlen($Address) > 255)
+    {
+        return "* Address must be at most 255 characters";
+    }
     return "";
 }
 
@@ -77,18 +90,23 @@ function validateEmployeeId(string $EmployeeId): string
     {
         return "* Please enter your employee ID";
     }
-    if(strlen($EmployeeId) < 5)
+    if(strlen($EmployeeId) < 5 || strlen($EmployeeId) > 30)
     {
-        return "* Employee ID must be at least 5 characters";
+        return "* Employee ID must be between 5 and 30 characters";
     }
     return "";
 }
 
 function validateDesignation(string $Designation): string
 {
+    $allowed = ["Operations Manager", "Terminal Manager", "Accounts Officer", "Maintenance Manager"];
     if($Designation == "")
     {
         return "* Please select your designation";
+    }
+    if(!in_array($Designation, $allowed))
+    {
+        return "* Please select a valid designation";
     }
     return "";
 }
@@ -99,9 +117,9 @@ function validateUserName(string $UserName): string
     {
         return "* Please enter a username";
     }
-    if(strlen($UserName) < 4)
+    if(strlen($UserName) < 4 || strlen($UserName) > 50)
     {
-        return "* Username must be at least 4 characters";
+        return "* Username must be between 4 and 50 characters";
     }
     return "";
 }
@@ -112,9 +130,9 @@ function validatePassword(string $Password): string
     {
         return "* Please enter a password";
     }
-    if(strlen($Password) < 4)
+    if(strlen($Password) < 6)
     {
-        return "* Password must be at least 4 characters";
+        return "* Password must have at least 6 characters";
     }
     return "";
 }
@@ -147,6 +165,41 @@ $Terms = false;
 $NameError = $EmailError = $PhoneError = $DOBError = $GenderError = $AddressError = "";
 $EmployeeError = $DesignationError = $UserNameError = $PasswordError = $ConfirmError = $TermsError = "";
 $Message = "";
+
+if(isset($_POST["checkField"]))
+{
+    $Field = $_POST["checkField"];
+    $Value = trim($_POST["Value"] ?? "");
+    $Error = "* Invalid request";
+
+    if($Field == "UserName")
+    {
+        $Error = validateUserName($Value);
+        if($Error == "" && (new Database())->userExist($Value, "", ""))
+        {
+            $Error = "* Username already exists";
+        }
+    }
+    else if($Field == "Email")
+    {
+        $Error = validateEmail($Value);
+        if($Error == "" && (new Database())->userExist("", $Value, ""))
+        {
+            $Error = "* Email already exists";
+        }
+    }
+    else if($Field == "EmployeeID")
+    {
+        $Error = validateEmployeeId($Value);
+        if($Error == "" && (new Database())->userExist("", "", $Value))
+        {
+            $Error = "* Employee ID already exists";
+        }
+    }
+
+    echo $Error == "" ? "<span class='ok'>Available</span>" : $Error;
+    exit();
+}
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {

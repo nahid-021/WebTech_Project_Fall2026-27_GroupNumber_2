@@ -1,14 +1,3 @@
-<?php
-session_start();
-
-if(empty($_SESSION["logged_in"]))
-{
-    header("Location: login.php");
-    exit();
-}
-
-$UserName = $_SESSION["username"] ?? "";
-?>
 <!DOCTYPE html>
 <html lang="en-US">
     <head>
@@ -36,9 +25,7 @@ $UserName = $_SESSION["username"] ?? "";
 
             <br>
 
-            <h3> Welcome, <?php echo htmlspecialchars($UserName); ?>! </h3>
-
-            <!-- <fieldset>
+            <fieldset>
                 <legend> Today's Summary </legend>
                 <table>
                     <tr>
@@ -48,7 +35,7 @@ $UserName = $_SESSION["username"] ?? "";
                         <td class="card"> <h2> 400k </h2> Revenue Today (Tk) </td>
                     </tr>
                 </table>
-            </fieldset> -->
+            </fieldset>
 
             <fieldset>
                 <legend> Today's Departures </legend>
