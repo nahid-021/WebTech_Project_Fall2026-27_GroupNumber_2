@@ -321,5 +321,96 @@ public function deleteSafetyReport($report_id, $driver_id)
 
     return $success;
 }
+
+// ================= EXPENSE MANAGEMENT =================
+
+public function addExpense($driver_id, $expense_date, $bus_number,
+                           $expense_type, $amount, $payment_method,
+                           $description)
+{
+    $sql = "INSERT INTO expense_records
+            (driver_id, expense_date, bus_number, expense_type,
+             amount, payment_method, description)
+            VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+    $stmt = $this->conn->prepare($sql);
+
+    $stmt->bind_param("issssss", $driver_id, $expense_date,
+                      $bus_number, $expense_type, $amount,
+                      $payment_method, $description);
+
+    $success = $stmt->execute();
+
+    $stmt->close();
+
+    return $success;
+}
+
+
+public function getExpenses($driver_id)
+{
+    $sql = "SELECT * FROM expense_records
+            WHERE driver_id = ?
+            ORDER BY expense_date DESC";
+
+    $stmt = $this->conn->prepare($sql);
+
+    $stmt->bind_param("i", $driver_id);
+
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+
+    $expenses = [];
+
+    while ($row = $result->fetch_assoc())
+    {
+        $expenses[] = $row;
+    }
+
+    $stmt->close();
+
+    return $expenses;
+}
+
+
+public function deleteExpense($expense_id, $driver_id)
+{
+    $sql = "DELETE FROM expense_records
+            WHERE expense_id = ? AND driver_id = ?";
+
+    $stmt = $this->conn->prepare($sql);
+
+    $stmt->bind_param("ii", $expense_id, $driver_id);
+
+    $success = $stmt->execute() && $stmt->affected_rows > 0;
+
+    $stmt->close();
+
+    return $success;
+}
+
+
+public function getTotalExpense($driver_id)
+{
+    $sql = "SELECT SUM(amount) FROM expense_records
+            WHERE driver_id = ?";
+
+    $stmt = $this->conn->prepare($sql);
+
+    $stmt->bind_param("i", $driver_id);
+
+    $stmt->execute();
+
+    $stmt->bind_result($total);
+
+    $stmt->fetch();
+
+    $stmt->close();
+
+    return $total ?? 0;
+}
+
 }
 ?>
+

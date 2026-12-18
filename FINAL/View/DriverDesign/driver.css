@@ -637,3 +637,22 @@ color:white;
 .error-msg{
     color:red;
 }
+.total-expense {
+    background-color: #b5cbe0;
+    padding: 25px;
+    margin: 20px;
+    border-radius: 12px;
+    text-align: center;
+    color: #191966;
+}
+
+.total-expense h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.total-expense p {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 0;
+}

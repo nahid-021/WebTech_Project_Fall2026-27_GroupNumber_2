@@ -35,7 +35,7 @@ require_once __DIR__ . "/../../Controller/AvailabilityStatusController.php";
 
         <a href="TripHistory.html">Trip History</a>
 
-        <a href="PassengerVerify.html">Passenger Verify</a>
+        <a href="ExpenseManagement.php">Expenses</a>
 
         <a href="Login.php" class="signout">Sign Out</a>
 
