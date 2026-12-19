@@ -6,7 +6,7 @@ if (!isset($_SESSION["user_id"]) ||
     ($_SESSION["userRole"] ?? "") != "Manager")
 {
 
-    header("Location: Manager-Login.php");
+   header("Location: manager-login.php");
 
     exit();
 
