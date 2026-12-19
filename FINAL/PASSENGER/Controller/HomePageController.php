@@ -28,10 +28,6 @@ function validateDate(string $Date): string
             return "*Journey Date Required";
         }
 
-    if(strtotime($Date) === false || date("Y-m-d", strtotime($Date)) != $Date)
-        {
-            return "*Enter a Valid Journey Date";
-        }
 
     if($Date < date("Y-m-d"))
         {
