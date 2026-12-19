@@ -120,6 +120,33 @@ $NameError = $GenderError = $AgeError = $EmailError = "";
 $UsernameError = $PasswordError = $ConfirmPasswordError = "";
 
 
+// Check Username Using AJAX
+
+if(isset($_POST["checkUser"]))
+{
+    $UserName = trim($_POST["username"] ?? "");
+
+    $UsernameError = validateUserName($UserName);
+
+    if($UsernameError == "")
+    {
+        $db = new Database();
+
+        if($db->userExist($UserName, ""))
+        {
+            $UsernameError = "Username Already Exists";
+        }
+    }
+
+    echo $UsernameError == "" ? "<span class='success'> User Name Available </span>" : $UsernameError;
+
+    exit();
+}
+
+
+
+
+
 // Check Form Submission
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")

@@ -75,18 +75,21 @@ require_once __DIR__ . "/../../Controller/RegistrationController.php";
                     </td>
                 </tr>
 
-                <tr>
-                    <td><label for="Username">Username:</label></td>
-                    <td>
-                        <input type="text" id="Username" name="Username"
-                            placeholder="Enter Your Username"
-                            value="<?php echo htmlspecialchars($Username); ?>">
+                   <tr>
+    <td><label for="Username">Username:</label></td>
+    <td>
+        <input type="text" id="Username" name="Username"
+            placeholder="Enter Your Username"
+            value="<?php echo htmlspecialchars($Username); ?>"
+            onkeyup="CheckUser()">
 
-                        <span class="error">
-                            <?php echo $UsernameError; ?>
-                        </span>
-                    </td>
-                </tr>
+        <span class="error">
+            <?php echo $UsernameError; ?>
+        </span>
+
+        <span class="error" id="userresponse"></span>
+    </td>
+</tr>
 
                 <tr>
                     <td><label for="Password">Password:</label></td>
@@ -111,6 +114,10 @@ require_once __DIR__ . "/../../Controller/RegistrationController.php";
                         </span>
                     </td>
                 </tr>
+
+
+
+
             </table>
 
             <br>
@@ -125,6 +132,6 @@ require_once __DIR__ . "/../../Controller/RegistrationController.php";
         </div>
 
     </div>
-
+<script src="../JS/Passenger-CheckUser.js"></script>
 </body>
 </html>
