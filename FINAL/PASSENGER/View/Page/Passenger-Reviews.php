@@ -49,7 +49,7 @@ require_once __DIR__ . "/../../Controller/ReviewsController.php";
 
         <h3>Give Review</h3>
 
-        <form method="post" action="" onsubmit="return collect_data()" novalidate>
+        <form method="post" action="" novalidate>
 
             <div class="review-details">
 
@@ -119,10 +119,6 @@ require_once __DIR__ . "/../../Controller/ReviewsController.php";
                         </option>
 
                     </select>
-
-                    <span class="error">
-                        <?php echo $RatingError; ?>
-                    </span>
 
                 </div>
 
