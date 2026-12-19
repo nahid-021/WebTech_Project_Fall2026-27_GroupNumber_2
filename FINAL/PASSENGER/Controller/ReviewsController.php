@@ -81,8 +81,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
             if($db->createReview($PassengerID, $Operator, $Rating, $Comment))
             {
-                $Message = "*Review Submitted Successfully";
-
+        
                 $Operator = "";
                 $Rating = "5";
                 $Comment = "";
