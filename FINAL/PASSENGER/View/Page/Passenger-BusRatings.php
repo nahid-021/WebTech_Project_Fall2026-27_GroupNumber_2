@@ -40,11 +40,13 @@ require_once __DIR__ . "/../../Controller/BusRatingsController.php";
             {
                 echo "<div class='rating-card'>";
 
-                echo "<h4>" . htmlspecialchars($Rating["operator"]) . "</h4>";
+                echo "<h4>Passenger ID: " . htmlspecialchars($Rating["passenger_id"]) . "</h4>";
 
-                echo "<p>Average Rating: " . htmlspecialchars($Rating["average_rating"]) . " / 5</p>";
+                echo "<p>Bus Operator: " . htmlspecialchars($Rating["operator"]) . "</p>";
 
-                echo "<p>Total Reviews: " . htmlspecialchars($Rating["total_reviews"]) . "</p>";
+                echo "<p>Rating: " . htmlspecialchars($Rating["rating"]) . " / 5</p>";
+
+                echo "<p>Comment: " . htmlspecialchars($Rating["comment"]) . "</p>";
 
                 echo "</div>";
             }

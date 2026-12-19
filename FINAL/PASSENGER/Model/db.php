@@ -98,6 +98,49 @@ class Database
 
         return $user;
     }
+
+    public function createReview($passenger_id, $operator, $rating, $comment)
+    {
+        $sql = "INSERT INTO reviews (passenger_id, operator, rating, comment)
+                VALUES (?, ?, ?, ?)";
+
+        $stmt = $this->conn->prepare($sql);
+
+        $stmt->bind_param("isis", $passenger_id, $operator, $rating, $comment);
+
+        $success = $stmt->execute();
+
+        $stmt->close();
+
+        return $success;
+    }
+
+
+public function getReviews()
+{
+    $sql = "SELECT passenger_id, operator, rating, comment FROM reviews ORDER BY passenger_id DESC";
+
+    $result = $this->conn->query($sql);
+
+    $Ratings = [];
+
+    if($result)
+    {
+        while($row = $result->fetch_assoc())
+        {
+            $Ratings[] = $row;
+        }
+
+        $result->free();
+    }
+
+    return $Ratings;
+}
+
+
+
+
+
 }
 
 ?>

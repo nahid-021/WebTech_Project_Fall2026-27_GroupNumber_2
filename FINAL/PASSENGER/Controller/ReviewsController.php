@@ -1,6 +1,17 @@
 
 <?php
 
+require_once __DIR__ . "/../Model/db.php";
+
+session_start();
+
+if(empty($_SESSION["loged_in"]))
+{
+    header("Location: ../View/Page/Passenger-LoginPage.php");
+    exit();
+}
+
+
 function validateOperator(string $Operator): string
 {
     if($Operator == "")
@@ -64,9 +75,22 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
         if($OperatorError == "" && $CommentError == "")
         {
-            $Message = "*Review Submitted Successfully";
+            $PassengerID = $_SESSION["passenger_id"];
 
-            // Database Connection and Review Insertion will be added later.
+            $db = new Database();
+
+            if($db->createReview($PassengerID, $Operator, $Rating, $Comment))
+            {
+                $Message = "*Review Submitted Successfully";
+
+                $Operator = "";
+                $Rating = "5";
+                $Comment = "";
+            }
+            else
+            {
+                $Message = "*Failed to Submit Review";
+            }
         }
     }
 
