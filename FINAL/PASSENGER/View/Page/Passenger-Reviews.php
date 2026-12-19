@@ -23,10 +23,10 @@ require_once __DIR__ . "/../../Controller/ReviewsController.php";
         <img src="../../Assets/logo.jpg" alt="BusSheba Logo">
     </a>
 
-    <a href="Passenger-HomePage.html">Home</a>
-    <a href="Passenger-SearchBus.html">Search Buses</a>
-    <a href="Passenger-PreviousBookings.html">Previous Bookings</a>
-    <a href="Passenger-BusRatings.html">Bus Ratings</a>
+    <a href="Passenger-HomePage.php">Home</a>
+    <a href="Passenger-SearchBus.php">Search Buses</a>
+    <a href="Passenger-PreviousBookings.php">Previous Bookings</a>
+    <a href="Passenger-BusRatings.php">Bus Ratings</a>
     <a href="Passenger-Reviews.php">Reviews</a>
 
     <a href="../../Controller/LogoutController.php" class="signout">
