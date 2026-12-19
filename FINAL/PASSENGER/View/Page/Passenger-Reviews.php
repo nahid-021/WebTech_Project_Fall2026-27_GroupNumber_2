@@ -11,6 +11,7 @@ require_once __DIR__ . "/../../Controller/ReviewsController.php";
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="../Design/Passenger-Reviews.css">
+    <script src="../JS/Passenger-Reviews.js"></script>
     <title>Passenger Reviews</title>
 </head>
 
