@@ -29,65 +29,86 @@ require_once __DIR__ . "/../../Controller/HomePageController.php";
         </a>
     </div>
 
-    <div class="hero">
-        <h1>Book Your Bus Tickets</h1>
-        <p>Compare prices from multiple bus operators and find the best deals</p>
+    
+<div class="main">
+    <h1>Book Your Bus Tickets</h1>
+    <p>Compare prices from multiple bus operators and find the best deals</p>
 
-        <form action="Passenger-SearchBus.php" method="GET">
+    <form class="search-form" action="" method="GET">
 
-            <div class="search-box">
+        <div class="form-group">
+            <label for="from">From</label>
+            <input class="search-input" type="text" id="from"
+                name="from" placeholder="Origin city"
+                value="<?php echo htmlspecialchars($From); ?>">
 
-                <div>
-                    <label for="from">From</label>
-                    <input type="text" id="from" name="from"
-                        placeholder="Origin city" required>
-                </div>
-
-                <div>
-                    <label for="to">To</label>
-                    <input type="text" id="to" name="to"
-                        placeholder="Destination city" required>
-                </div>
-
-                <div>
-                    <label for="date">Date</label>
-                    <input type="date" id="date" name="date" required>
-                </div>
-
-                <button type="submit">Search Buses</button>
-
-            </div>
-
-        </form>
-    </div>
-
-    <div class="features">
-        <h2>Why Choose BusSheba?</h2>
-
-        <div class="feature-container">
-
-            <div>
-                <h4>Secure Payments</h4>
-                <p>Safe and encrypted payment processing</p>
-            </div>
-
-            <div>
-                <h4>Multiple Operators</h4>
-                <p>Compare and choose from various bus companies</p>
-            </div>
-
-            <div>
-                <h4>Instant Booking</h4>
-                <p>Get your tickets instantly via email & SMS</p>
-            </div>
-
-            <div>
-                <h4>Best Prices</h4>
-                <p>Find the most competitive fares</p>
-            </div>
-
+            <p id="fromError" class="error">
+                <?php echo $FromError; ?>
+            </p>
         </div>
+
+        <div class="form-group">
+            <label for="to">To</label>
+            <input class="search-input" type="text" id="to"
+                name="to" placeholder="Destination city"
+                value="<?php echo htmlspecialchars($To); ?>">
+
+            <p id="toError" class="error">
+                <?php echo $ToError; ?>
+            </p>
+        </div>
+
+        <div class="form-group">
+            <label for="date">Date</label>
+            <input class="search-input" type="date" id="date"
+                name="date"
+                value="<?php echo htmlspecialchars($Date); ?>">
+
+            <p id="dateError" class="error">
+                <?php echo $DateError; ?>
+            </p>
+        </div>
+
+        <div class="search-button">
+            <input class="search" type="submit"
+                name="search" value="Search Buses">
+        </div>
+
+    </form>
+</div>
+
+<h2 class="heading2">Why Choose BusSheba?</h2>
+
+<div class="features">
+
+    <div class="feature-list">
+
+        <div class="feature">
+            <h3>Secure Payments</h3>
+            <p>Safe and encrypted payment processing</p>
+        </div>
+
+        <div class="feature">
+            <h3>Multiple Operators</h3>
+            <p>Compare and choose from various bus companies</p>
+        </div>
+
+        <div class="feature">
+            <h3>Instant Booking</h3>
+            <p>Get your tickets instantly via email & SMS</p>
+        </div>
+
+        <div class="feature">
+            <h3>Best Prices</h3>
+            <p>Find the most competitive fares</p>
+        </div>
+
     </div>
+
+</div>
+
+
+
 
     <div class="footer">
         <p class="copyright">&copy; 2026 BusSheba |</p>

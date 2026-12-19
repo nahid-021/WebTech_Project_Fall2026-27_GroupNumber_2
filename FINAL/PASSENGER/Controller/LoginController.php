@@ -8,7 +8,7 @@ session_start();
 
 if(!empty($_SESSION["loged_in"]))
 {
-    header("Location: Passenger-HomePage.html");
+    header("Location: Passenger-HomePage.php");
     exit();
 }
 
@@ -112,7 +112,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                 setcookie("remember_user", "", time() - 3600, "/");
             }
 
-            header("Location: Passenger-HomePage.html");
+            header("Location: Passenger-HomePage.php");
             exit();
         }
         else
