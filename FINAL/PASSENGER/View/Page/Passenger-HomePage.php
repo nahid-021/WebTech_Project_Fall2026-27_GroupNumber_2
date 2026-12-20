@@ -20,13 +20,12 @@ require_once __DIR__ . "/../../Controller/HomePageController.php";
         </a>
         <a href="Passenger-HomePage.php">Home</a>
         <a href="Passenger-SearchBus.php">Search Buses</a>
-        <a href="Passenger-PreviousBookings.html">Previous Bookings</a>
+        <a href="Passenger-PreviousBookings.php">Previous Bookings</a>
         <a href="Passenger-BusRatings.php">Bus Ratings</a>
         <a href="Passenger-Reviews.php">Reviews</a>
 
-        <a href="../../Controller/LogoutController.php" class="signout">
-            Sign Out
-        </a>
+        <a href="Passenger-EditProfile.php" class="edit-profile">Edit Profile</a>
+        <a href="../../Controller/LogoutController.php" class="signout">Sign Out</a>
     </div>
 
     

@@ -56,6 +56,20 @@ body {
     color: white;
 }
 
+.topnav .edit-profile {
+    float: right;
+    background-color: #0077B6;
+    color: white;
+    border-radius: 5px;
+    margin: 5px 0;
+    padding: 10px 20px;
+}
+
+.topnav .edit-profile:hover {
+    background-color: #023E8A;
+    color: white;
+}
+
 .header p{
     color: grey;
     margin: 0;

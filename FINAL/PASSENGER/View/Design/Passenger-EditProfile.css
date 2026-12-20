@@ -1,0 +1,136 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: whitesmoke;
+    font-size: 15px;
+}
+
+.topnav {
+    background-color: #00B4D8;
+    overflow: hidden;
+    border-bottom: 1px solid lightgray;
+}
+
+.topnav a {
+    float: left;
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 15px 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.topnav a:hover {
+    color: #023E8A;
+}
+
+.topnav .logo {
+    padding: 5px 15px;
+}
+
+.topnav .logo img {
+    width: 40px;
+    height: 40px;
+    display: block;
+    object-fit: contain;
+}
+
+.topnav .signout {
+    float: right;
+    background-color: crimson;
+    color: white;
+    border-radius: 5px;
+    margin: 5px 15px;
+    padding: 10px 20px;
+}
+
+.topnav .signout:hover {
+    background-color: darkred;
+    color: white;
+}
+
+.profile-section {
+    background-color: white;
+    width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.profile-section h2 {
+    text-align: center;
+    margin-top: 0;
+    font-size: 28px;
+}
+
+.profile-section table {
+    width: 100%;
+}
+
+.profile-section td {
+    padding: 10px 5px;
+}
+
+.profile-section label {
+    font-weight: bold;
+}
+
+.profile-section input[type="text"],
+.profile-section input[type="email"],
+.profile-section input[type="number"],
+.profile-section input[type="password"] {
+    width: 100%;
+    height: 38px;
+    padding: 8px 10px;
+    border: 1px solid lightgray;
+    border-radius: 5px;
+}
+
+.error {
+    display: block;
+    color: red;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.update-button {
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: 5px;
+    background-color: #0077B6;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.update-button:hover {
+    background-color: #023E8A;
+}
+
+.delete-button {
+    width: 100%;
+    height: 40px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: crimson;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background-color: darkred;
+}
+
+.message {
+    text-align: center;
+    color: green;
+    font-weight: bold;
+}

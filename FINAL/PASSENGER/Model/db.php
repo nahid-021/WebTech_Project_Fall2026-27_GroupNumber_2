@@ -137,6 +137,96 @@ public function getReviews()
     return $Ratings;
 }
 
+public function getUserById($passenger_id)
+{
+    $sql = "SELECT passenger_id, name, gender, age, email, username
+            FROM users WHERE passenger_id = ?";
+
+    $stmt = $this->conn->prepare($sql);
+
+    $stmt->bind_param("i", $passenger_id);
+
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+
+    $user = $result->fetch_assoc();
+
+    $stmt->close();
+
+    return $user;
+}
+
+
+public function userExistForUpdate($username, $email, $passenger_id)
+{
+    $sql = "SELECT passenger_id FROM users
+            WHERE (username = ? OR email = ?) AND passenger_id != ?";
+
+    $stmt = $this->conn->prepare($sql);
+
+    $stmt->bind_param("ssi", $username, $email, $passenger_id);
+
+    $stmt->execute();
+
+    $stmt->store_result();
+
+    $exist = $stmt->num_rows() > 0;
+
+    $stmt->close();
+
+    return $exist;
+}
+
+
+public function updateUser($passenger_id, $name, $gender, $age, $email, $username, $password)
+{
+    if($password != "")
+    {
+        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+        $sql = "UPDATE users
+                SET name = ?, gender = ?, age = ?, email = ?, username = ?, password = ?
+                WHERE passenger_id = ?";
+
+        $stmt = $this->conn->prepare($sql);
+
+        $stmt->bind_param("ssisssi", $name, $gender, $age, $email, $username, $hashedPassword, $passenger_id);
+    }
+    else
+    {
+        $sql = "UPDATE users
+                SET name = ?, gender = ?, age = ?, email = ?, username = ?
+                WHERE passenger_id = ?";
+
+        $stmt = $this->conn->prepare($sql);
+
+        $stmt->bind_param("ssissi", $name, $gender, $age, $email, $username, $passenger_id);
+    }
+
+    $success = $stmt->execute();
+
+    $stmt->close();
+
+    return $success;
+}
+
+
+public function deleteUser($passenger_id)
+{
+    $sql = "DELETE FROM users WHERE passenger_id = ?";
+
+    $stmt = $this->conn->prepare($sql);
+
+    $stmt->bind_param("i", $passenger_id);
+
+    $success = $stmt->execute();
+
+    $stmt->close();
+
+    return $success;
+}
+
 
 
 
