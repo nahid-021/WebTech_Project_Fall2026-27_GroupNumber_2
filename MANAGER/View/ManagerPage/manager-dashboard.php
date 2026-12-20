@@ -35,7 +35,9 @@ if (!isset($_SESSION["user_id"]) ||
 
         <div class="nav-links">
             <a href="" class="active">Dashboard</a>
-            <a href="manager-spare-parts.html">Parts</a>
+            <a href="manager-spare-parts.php">
+    View all parts →
+</a>
             <a href="manager-maintenance-requests.html">Requests</a>
             <a href="manager-service-history.html">Services</a>
         </div>
@@ -45,9 +47,12 @@ if (!isset($_SESSION["user_id"]) ||
             <form action="../../Controller/LogoutController.php"
       method="POST">
 
-    <button type="submit" class="signout">
-        Sign Out
-    </button>
+    <button
+    type="button"
+    class="signout"
+    onclick="window.location.href='../../CONTROLLER/LogoutController.php'">
+    Sign out
+</button>
 
 </form>
 
@@ -146,10 +151,10 @@ if (!isset($_SESSION["user_id"]) ||
             </table>
 
             <p class="view-link">
-                <a href="manager-spare-parts.html">
-                    View all parts →
-                </a>
-            </p>
+    <a href="manager-spare-parts.php">
+        View all parts →
+    </a>
+</p>
 
         </div>
 

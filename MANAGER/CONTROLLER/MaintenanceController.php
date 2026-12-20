@@ -85,7 +85,7 @@ try {
 
 }
 
-header("Location: ../ManagerPage/manager-maintenance-requests.php");
+header("Location: ../View/ManagerPage/manager-maintenance-requests.php");
 exit();
 
 ?>

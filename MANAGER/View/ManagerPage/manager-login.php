@@ -75,9 +75,7 @@ if (isset($_SESSION["loginError"]))
 
 ?>
 
-           <form action="../CONTROLLER/LoginController.php"
-      method="POST"
-      onsubmit="return collect_data()">
+           <form action="../../CONTROLLER/LoginController.php" method="POST">
 
                 
                 <div class="form-group">

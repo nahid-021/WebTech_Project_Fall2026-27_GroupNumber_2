@@ -1,9 +1,10 @@
 
+
 <?php
 
 session_start();
 
-require_once __DIR__ . "/../MODEL/database.php";
+require_once __DIR__ . "/../../MODEL/database.php";
 
 // Check manager login
 if (
@@ -55,9 +56,15 @@ $requests = $stmt->get_result();
 
     <div class="topnav">
 
-        <a href="" class="logo">🚌 BusSheba</a>
+        <a href="manager-dashboard.php" class="logo">
+            🚌 BusSheba
+        </a>
 
         <div class="nav-links">
+
+            <a href="manager-dashboard.php">
+                Dashboard
+            </a>
 
             <a href="manager-maintenance-requests.php">
                 Maintenance Requests
@@ -86,9 +93,10 @@ $requests = $stmt->get_result();
 
         </div>
 
-        <button class="signout"
-                type="button"
-                onclick="window.location.href='../CONTROLLER/LogoutController.php'">
+        <button
+            type="button"
+            class="signout"
+            onclick="window.location.href='../../CONTROLLER/LogoutController.php'">
 
             Sign out
 
@@ -130,10 +138,9 @@ $requests = $stmt->get_result();
             <h3>Report a Maintenance Issue</h3>
 
             <form
-    id="maintenanceForm"
-    action="../CONTROLLER/MaintenanceController.php"
-    method="POST"
->
+                id="maintenanceForm"
+                action="../../CONTROLLER/MaintenanceController.php"
+                method="POST">
 
                 <div class="form-group">
 
@@ -198,9 +205,10 @@ $requests = $stmt->get_result();
                 <button
                     type="button"
                     class="search-btn"
-                    id="searchBtn"
-                >
+                    id="searchBtn">
+
                     Search
+
                 </button>
 
             </div>
@@ -230,9 +238,7 @@ $requests = $stmt->get_result();
                         <?php while ($row = $requests->fetch_assoc()): ?>
 
                             <?php
-
                             $statusClass = strtolower($row["status"]);
-
                             ?>
 
                             <tr>
@@ -257,7 +263,10 @@ $requests = $stmt->get_result();
 
                                 <td>
                                     <?= htmlspecialchars(
-                                        date("Y-m-d H:i", strtotime($row["created_at"]))
+                                        date(
+                                            "Y-m-d H:i",
+                                            strtotime($row["created_at"])
+                                        )
                                     ) ?>
                                 </td>
 
@@ -302,9 +311,11 @@ $requests = $stmt->get_result();
 
         <div class="footer-links">
 
-            <a href="">Home</a>
-            <a href="">Bus Ratings</a>
-            <a href="">Contact</a>
+            <a href="manager-dashboard.php">Home</a>
+
+            <a href="manager-service-history.php">Services</a>
+
+            <a href="manager-spare-parts.php">Spare Parts</a>
 
         </div>
 
@@ -318,7 +329,7 @@ $requests = $stmt->get_result();
     <?php $stmt->close(); ?>
 
 
-    <!-- Search only. No localStorage or form submission prevention. -->
+    <!-- Search Functionality -->
 
     <script>
 
@@ -326,7 +337,8 @@ $requests = $stmt->get_result();
 
             const searchValue = document
                 .getElementById("searchRequest")
-                .value.toLowerCase()
+                .value
+                .toLowerCase()
                 .trim();
 
             const rows = document.querySelectorAll(
@@ -350,15 +362,12 @@ $requests = $stmt->get_result();
 
         document
             .getElementById("searchRequest")
-            .addEventListener("keyup", function(event) {
-
-                searchRequests();
-
-            });
+            .addEventListener("keyup", searchRequests);
 
     </script>
 
 </body>
 
 </html>
+
 

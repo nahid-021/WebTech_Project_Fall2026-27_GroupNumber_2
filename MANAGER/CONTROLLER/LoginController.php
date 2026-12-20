@@ -120,8 +120,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
 
 
             // Redirect to Manager Dashboard
-            header("Location: ../ManagerPage/manager-dashboard.php");
-            exit();
+           header("Location: ../View/ManagerPage/manager-dashboard.php");
+exit();
 
         }
 
