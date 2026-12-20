@@ -1,3 +1,6 @@
+<?php
+require_once __DIR__ . "/../../Controller/BusesController.php";
+?>
 <!DOCTYPE html>
 <html lang="en-US">
     <head>
@@ -30,10 +33,10 @@
                 <legend> Bus Summary </legend>
                 <table>
                     <tr>
-                        <td class="card"> <h2> 20 </h2> Total Buses </td>
-                        <td class="card"> <h2> 12 </h2> AC Buses </td>
-                        <td class="card"> <h2> 8 </h2> Non-AC Buses </td>
-                        <td class="card"> <h2> 1 </h2> Maintenance Due </td>
+                        <td class="card"> <h2> <?php echo $Total; ?> </h2> Total Buses </td>
+                        <td class="card"> <h2> <?php echo $AcCount; ?> </h2> AC Buses </td>
+                        <td class="card"> <h2> <?php echo $NonAcCount; ?> </h2> Non-AC Buses </td>
+                        <td class="card"> <h2> <?php echo $DueCount; ?> </h2> Maintenance Due </td>
                     </tr>
                 </table>
             </fieldset>
@@ -50,115 +53,68 @@
                         <th> Last Service </th>
                         <th> Status </th>
                     </tr>
+                    <?php foreach($Buses as $Item) { ?>
                     <tr>
-                        <td> DH-1008 </td>
-                        <td> Volvo </td>
-                        <td> AC </td>
-                        <td> 40 </td>
-                        <td> Diesel </td>
-                        <td> 02 Oct 2026 </td>
-                        <td class="ok"> Active </td>
+                        <td> <?php echo htmlspecialchars($Item["bus_no"]); ?> </td>
+                        <td> <?php echo htmlspecialchars($Item["make"]); ?> </td>
+                        <td> <?php echo htmlspecialchars($Item["service_type"]); ?> </td>
+                        <td> <?php echo $Item["seats"]; ?> </td>
+                        <td> <?php echo htmlspecialchars($Item["fuel"]); ?> </td>
+                        <td> <?php echo date("d M Y", strtotime($Item["last_service"])); ?> </td>
+                        <td class="<?php echo statusClass($Item["status"]); ?>"> <?php echo htmlspecialchars($Item["status"]); ?> </td>
                     </tr>
-                    <tr>
-                        <td> DH-1015 </td>
-                        <td> Hino </td>
-                        <td> Non-AC </td>
-                        <td> 44 </td>
-                        <td> Diesel </td>
-                        <td> 15 Sep 2026 </td>
-                        <td class="ok"> Active </td>
-                    </tr>
-                    <tr>
-                        <td> DH-1021 </td>
-                        <td> Scania </td>
-                        <td> AC </td>
-                        <td> 40 </td>
-                        <td> Diesel </td>
-                        <td> 28 Sep 2026 </td>
-                        <td class="ok"> Active </td>
-                    </tr>
-                    <tr>
-                        <td> DH-1034 </td>
-                        <td> Ashok Leyland </td>
-                        <td> Non-AC </td>
-                        <td> 44 </td>
-                        <td> CNG </td>
-                        <td> 20 Jul 2026 </td>
-                        <td class="late"> Maintenance Due </td>
-                    </tr>
-                    <tr>
-                        <td> RG-2051 </td>
-                        <td> Ashok Leyland </td>
-                        <td> Non-AC </td>
-                        <td> 44 </td>
-                        <td> CNG </td>
-                        <td> 30 Aug 2026 </td>
-                        <td class="none"> In Workshop </td>
-                    </tr>
-                    <tr>
-                        <td> RG-2060 </td>
-                        <td> Scania </td>
-                        <td> AC </td>
-                        <td> 40 </td>
-                        <td> Diesel </td>
-                        <td> 18 Oct 2026 </td>
-                        <td class="ok"> Active </td>
-                    </tr>
+                    <?php } ?>
                 </table>
-                <p> Showing 6 of 20 buses </p>
             </fieldset>
 
-            <form onsubmit="return collect_data()" novalidate>
+            <form method="post" action="">
                 <fieldset>
                     <legend> Update Bus Status </legend>
                     <table>
                         <tr>
                             <td> <label for="Bus"> Bus </label> </td>
-                            <td> <select id="Bus" name="Bus">
+                            <td> <select id="Bus" name="Bus" onchange="CheckBus()">
                                      <option value=""> Select Bus </option>
-                                     <option value="DH-1008"> DH-1008 </option>
-                                     <option value="DH-1015"> DH-1015 </option>
-                                     <option value="DH-1021"> DH-1021 </option>
-                                     <option value="DH-1034"> DH-1034 </option>
-                                     <option value="RG-2051"> RG-2051 </option>
-                                     <option value="RG-2060"> RG-2060 </option>
+                                     <?php foreach($Buses as $Item) { ?>
+                                     <option value="<?php echo htmlspecialchars($Item["bus_no"]); ?>" <?php if($Bus == $Item["bus_no"]) echo "selected"; ?>> <?php echo htmlspecialchars($Item["bus_no"]); ?> </option>
+                                     <?php } ?>
                                  </select>
-                                 <p id="BusError"> </p> </td>
+                                 <span id="BusInfo"> </span>
+                                 <p id="BusError"> <?php echo $BusError; ?> </p> </td>
                         </tr>
 
                         <tr>
                             <td> <label for="Status"> New Status </label> </td>
                             <td> <select id="Status" name="Status">
                                      <option value=""> Select Status </option>
-                                     <option value="Active"> Active </option>
-                                     <option value="In Workshop"> In Workshop </option>
-                                     <option value="Maintenance Due"> Maintenance Due </option>
+                                     <option value="Active" <?php if($Status == "Active") echo "selected"; ?>> Active </option>
+                                     <option value="In Workshop" <?php if($Status == "In Workshop") echo "selected"; ?>> In Workshop </option>
+                                     <option value="Maintenance Due" <?php if($Status == "Maintenance Due") echo "selected"; ?>> Maintenance Due </option>
                                  </select>
-                                 <p id="StatusError"> </p> </td>
+                                 <p id="StatusError"> <?php echo $StatusError; ?> </p> </td>
                         </tr>
                         <tr>
                             <td> <label for="Reason"> Reason </label> </td>
                             <td> <select id="Reason" name="Reason">
                                      <option value=""> Select Reason </option>
-                                     <option value="Routine service"> Routine service </option>
-                                     <option value="Repair"> Repair </option>
-                                     <option value="Accident"> Accident </option>
-                                     <option value="Back in service"> Back in service </option>
+                                     <option value="Routine service" <?php if($Reason == "Routine service") echo "selected"; ?>> Routine service </option>
+                                     <option value="Repair" <?php if($Reason == "Repair") echo "selected"; ?>> Repair </option>
+                                     <option value="Accident" <?php if($Reason == "Accident") echo "selected"; ?>> Accident </option>
+                                     <option value="Back in service" <?php if($Reason == "Back in service") echo "selected"; ?>> Back in service </option>
                                  </select>
-                                 <p id="ReasonError"> </p> </td>
+                                 <p id="ReasonError"> <?php echo $ReasonError; ?> </p> </td>
                         </tr>
 
                         <tr>
                             <td> <label for="StatusDate"> Date </label> </td>
-                            <td> <input type="date" id="StatusDate" name="StatusDate">
-                                 <p id="DateError"> </p> </td>
+                            <td> <input type="date" id="StatusDate" name="StatusDate" value="<?php echo htmlspecialchars($StatusDate); ?>">
+                                 <p id="DateError"> <?php echo $DateError; ?> </p> </td>
                         </tr>
                     </table>
 
                     <br>
                     <input type="submit" value="Update Status">
-                    <input type="reset" value="Reset" onclick="clear_messages()">
-                    <h3 class="ok" id="Result"> </h3>
+                    <h3 class="ok" id="Result"> <?php echo htmlspecialchars($Message); ?> </h3>
                 </fieldset>
             </form>
 

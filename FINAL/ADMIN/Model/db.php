@@ -1,5 +1,4 @@
 <?php
-
 class Database{
     private $host = "localhost";
     private $user = "root";
@@ -62,5 +61,38 @@ class Database{
             return $user;
         }
         return null;
+    }
+
+    public function getAllBuses()
+    {
+        $sql = "SELECT bus_no, make, service_type, seats, fuel, last_service, status FROM buses ORDER BY bus_no";
+        $result = $this->conn->query($sql);
+        $buses = [];
+        while($row = $result->fetch_assoc())
+        {
+            $buses[] = $row;
+        }
+        return $buses;
+    }
+
+    public function getBus($busNo)
+    {
+        $sql = "SELECT bus_no, status, status_reason, status_date FROM buses WHERE bus_no = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $busNo);
+        $stmt->execute();
+        $bus = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        return $bus;
+    }
+
+    public function updateBusStatus($busNo, $status, $reason, $date)
+    {
+        $sql = "UPDATE buses SET status = ?, status_reason = ?, status_date = ? WHERE bus_no = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ssss", $status, $reason, $date, $busNo);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
     }
 }
