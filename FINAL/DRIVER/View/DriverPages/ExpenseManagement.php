@@ -30,7 +30,7 @@ require_once __DIR__ . "/../../Controller/ExpenseManagementController.php";
 
             <a href="SafetyReports.php">Safety Reports</a>
 
-            <a href="TripHistory.html">Trip History</a>
+            <a href="BusInformation.php">Bus Information</a>
 
             <a href="ExpenseManagement.php" class="active">Expenses</a>
 
@@ -248,7 +248,7 @@ require_once __DIR__ . "/../../Controller/ExpenseManagementController.php";
                         <td>Amount (BDT)</td>
                         <td>Payment Method</td>
                         <td>Description</td>
-                        <td>Action</td>
+                       
                     </tr>
 
 
@@ -287,25 +287,7 @@ require_once __DIR__ . "/../../Controller/ExpenseManagementController.php";
                             <?php echo htmlspecialchars($expense["description"]); ?>
                         </td>
 
-                        <td>
 
-                            <form method="post" action=""
-                                onsubmit="return confirm('Are you sure you want to delete this expense?');">
-
-                                <input type="hidden" name="expense_token"
-                                    value="<?php echo htmlspecialchars($ExpenseToken); ?>">
-
-                                <input type="hidden"
-                                    name="delete_id"
-                                    value="<?php echo (int)$expense["expense_id"]; ?>">
-
-                                <button type="submit">
-                                    Delete
-                                </button>
-
-                            </form>
-
-                        </td>
 
                     </tr>
 

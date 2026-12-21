@@ -81,7 +81,7 @@ class Database
         return $user;
     }
 
-    // ================= DRIVER =================
+    //  DRIVER
 
     public function driverExist($username, $email, $phone)
     {
@@ -229,7 +229,7 @@ public function deleteDriverAvailability($availability_id, $driver_id)
     return $success;
 }
 
-// ================= SAFETY REPORTS =================
+// SAFETY REPORTS 
 
 public function addSafetyReport(
     $driver_id,
@@ -322,7 +322,7 @@ public function deleteSafetyReport($report_id, $driver_id)
     return $success;
 }
 
-// ================= EXPENSE MANAGEMENT =================
+// EXPENSE MANAGEMENT 
 
 public function addExpense($driver_id, $expense_date, $bus_number,
                            $expense_type, $amount, $payment_method,
@@ -373,22 +373,67 @@ public function getExpenses($driver_id)
     return $expenses;
 }
 
-
-public function deleteExpense($expense_id, $driver_id)
+public function getExpenseById($expense_id, $driver_id)
 {
-    $sql = "DELETE FROM expense_records
+    $sql = "SELECT * FROM expense_records
+            WHERE expense_id = ? AND driver_id = ?";
+
+    $stmt = $this->conn->prepare($sql);
+    $stmt->bind_param("ii", $expense_id, $driver_id);
+    $stmt->execute();
+
+    $expense = $stmt->get_result()->fetch_assoc();
+
+    $stmt->close();
+
+    return $expense;
+}
+
+
+public function updateExpense(
+    $expense_id,
+    $driver_id,
+    $expense_date,
+    $bus_number,
+    $expense_type,
+    $amount,
+    $payment_method,
+    $description
+)
+{
+    $sql = "UPDATE expense_records
+            SET expense_date = ?,
+                bus_number = ?,
+                expense_type = ?,
+                amount = ?,
+                payment_method = ?,
+                description = ?
             WHERE expense_id = ? AND driver_id = ?";
 
     $stmt = $this->conn->prepare($sql);
 
-    $stmt->bind_param("ii", $expense_id, $driver_id);
+    $stmt->bind_param(
+        "sssdssii",
+        $expense_date,
+        $bus_number,
+        $expense_type,
+        $amount,
+        $payment_method,
+        $description,
+        $expense_id,
+        $driver_id
+    );
 
-    $success = $stmt->execute() && $stmt->affected_rows > 0;
+    $success = $stmt->execute();
 
     $stmt->close();
 
     return $success;
 }
+
+
+
+
 
 
 public function getTotalExpense($driver_id)
@@ -412,7 +457,7 @@ public function getTotalExpense($driver_id)
 }
 
 
-// ================= DRIVER DASHBOARD =================
+// DRIVER DASHBOARD
 
 public function getDriverProfile($driver_id)
 {
@@ -448,7 +493,7 @@ public function updateDriverProfile($driver_id, $name, $email, $phone)
     $stmt->close();
     return $success;
 }
-//register
+//REGISTER
 public function checkDriverID($username)
 {
     $sql = "SELECT driver_id FROM drivers WHERE username = ?";
@@ -475,7 +520,21 @@ public function checkDriverEmail($email)
 
     return $exist;
 }
+public function getBusInformation()
+{
+    $sql = "SELECT * FROM buses ORDER BY id";
 
+    $result = $this->conn->query($sql);
+
+    $buses = [];
+
+    while($row = $result->fetch_assoc())
+    {
+        $buses[] = $row;
+    }
+
+    return $buses;
+}
 }
 ?>
 

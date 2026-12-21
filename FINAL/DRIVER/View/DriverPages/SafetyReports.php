@@ -25,7 +25,7 @@ require_once __DIR__ ."/../../Controller/SafetyReportsController.php";
             <a href="dashboard.php" >Dashboard</a>
             <a href="avaibalityStatus.php">Availability Status</a>
             <a href="SafetyReports.php" class = "active">Safety Reports</a>
-            <a href="TripHistory.html">Trip History</a>
+            <a href="BusInformation.php">Bus Information</a>
             <a href="ExpenseManagement.php">Expenses</a>
 
             <a href="Login.php" class="signout">Sign Out</a>

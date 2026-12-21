@@ -21,7 +21,7 @@ require_once __DIR__ . "/../../Controller/AvailabilityStatusController.php";
 
         <div class="BUSNames">
 
-            <img src="../../Asset/logo.png" class="logo" alt="BusSheba Logo">
+            <img src="../Asset/logo.png" class="logo" alt="BusSheba Logo">
 
             BusSheba
 
@@ -33,7 +33,7 @@ require_once __DIR__ . "/../../Controller/AvailabilityStatusController.php";
 
         <a href="SafetyReports.php">Safety Reports</a>
 
-        <a href="TripHistory.html">Trip History</a>
+        <a href="BusInformation.php">Bus Information</a>
 
         <a href="ExpenseManagement.php">Expenses</a>
 
@@ -188,7 +188,7 @@ require_once __DIR__ . "/../../Controller/AvailabilityStatusController.php";
     </div>
 
 
-    <!-- Driver Schedule -->
+    
 
     <div class="container-card">
 
@@ -234,19 +234,10 @@ require_once __DIR__ . "/../../Controller/AvailabilityStatusController.php";
                     </td>
 
                     <td>
-
-                        <form method="post" action=""
-                            onsubmit="return confirm('Are you sure you want to delete this schedule?');">
-
-                            <input
-                                type="hidden"
-                                name="delete_id"
-                                value="<?php echo (int)$schedule["availability_id"]; ?>"
-                            >
-
-                            <button type="submit">Delete</button>
-
-                        </form>
+                        <button type="button"
+    onclick="alert('Only Admin can delete Availability Status.');">
+    Delete
+</button>
 
                     </td>
 

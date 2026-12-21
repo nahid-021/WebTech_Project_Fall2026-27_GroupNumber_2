@@ -164,8 +164,37 @@ $PaymentError = "";
 $DescError = "";
 
 $Message = "";
+$ExpenseId = 0;
 
 $db = new Database();
+
+if (isset($_GET["edit_id"]))
+{
+    $editId = filter_var(
+        $_GET["edit_id"],
+        FILTER_VALIDATE_INT
+    );
+
+    if ($editId && $editId > 0)
+    {
+        $expense = $db->getExpenseById($editId, $driverId);
+
+        if ($expense)
+        {
+            $ExpenseId = (int)$expense["expense_id"];
+
+            $ExpenseDate = $expense["expense_date"];
+            $BusNumber = $expense["bus_number"];
+            $ExpenseType = $expense["expense_type"];
+            $Amount = $expense["amount"];
+            $PaymentMethod = $expense["payment_method"];
+            $Description = $expense["description"];
+
+            $Message = "Edit Expense Information";
+        }
+    }
+}
+
 
 
 
@@ -196,54 +225,9 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     exit("Invalid Form Request");
 }
-}
 
 
 
-
-
-if (
-    ($_SERVER["REQUEST_METHOD"] ?? "") == "POST"
-    && isset($_POST["delete_id"])
-)
-{
-    $deleteId = filter_var(
-        $_POST["delete_id"],
-        FILTER_VALIDATE_INT
-    );
-
-    if ($deleteId && $deleteId > 0)
-    {
-        if ($db->deleteExpense($deleteId, $driverId))
-        {
-            $_SESSION["expense_message"] =
-                "Expense Deleted Successfully";
-        }
-        else
-        {
-            $_SESSION["expense_message"] =
-                "Failed to Delete Expense";
-        }
-    }
-    else
-    {
-        $_SESSION["expense_message"] =
-            "Invalid Expense ID";
-    }
-
-    header("Location: ExpenseManagement.php");
-    exit();
-}
-
-
-
-
-
-if (
-    ($_SERVER["REQUEST_METHOD"] ?? "") == "POST"
-    && !isset($_POST["delete_id"])
-)
-{
     $ExpenseDate = trim(is_string($_POST["expenseDate"] ?? null)
                          ? $_POST["expenseDate"] : "");
 
@@ -316,9 +300,3 @@ $ExpenseList = $db->getExpenses($driverId);
 $TotalExpense = $db->getTotalExpense($driverId);
 ?>
 
-
-
-
-
-
-?>
