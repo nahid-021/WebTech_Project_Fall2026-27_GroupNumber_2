@@ -6,7 +6,6 @@ require_once __DIR__ . "/../../Controller/BusesController.php";
     <head>
         <meta charset="UTF-8">
         <link rel="stylesheet" href="../Design/style.css">
-        <script src="../JS/Buses.js"></script>
         <title> Buses </title>
     </head>
 
@@ -73,13 +72,12 @@ require_once __DIR__ . "/../../Controller/BusesController.php";
                     <table>
                         <tr>
                             <td> <label for="Bus"> Bus </label> </td>
-                            <td> <select id="Bus" name="Bus" onchange="CheckBus()">
+                            <td> <select id="Bus" name="Bus">
                                      <option value=""> Select Bus </option>
                                      <?php foreach($Buses as $Item) { ?>
                                      <option value="<?php echo htmlspecialchars($Item["bus_no"]); ?>" <?php if($Bus == $Item["bus_no"]) echo "selected"; ?>> <?php echo htmlspecialchars($Item["bus_no"]); ?> </option>
                                      <?php } ?>
                                  </select>
-                                 <span id="BusInfo"> </span>
                                  <p id="BusError"> <?php echo $BusError; ?> </p> </td>
                         </tr>
 

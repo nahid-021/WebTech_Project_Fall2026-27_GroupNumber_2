@@ -4,11 +4,6 @@ session_start();
 
 if(empty($_SESSION["logged_in"]))
 {
-    if(isset($_POST["checkBus"]))
-    {
-        echo "* Please log in again";
-        exit();
-    }
     header("Location: login.php");
     exit();
 }
@@ -90,34 +85,6 @@ function validateConsistency(string $Status, string $Reason): string
         return "* Back in service only fits the Active status";
     }
     return "";
-}
-
-if(isset($_POST["checkBus"]))
-{
-    $BusNo = trim($_POST["Bus"] ?? "");
-    $Info = "";
-
-    if($BusNo != "")
-    {
-        $db = new Database();
-        $Row = $db->getBus($BusNo);
-
-        if($Row)
-        {
-            $Info = "Current status: <span class='" . statusClass($Row["status"]) . "'>" . htmlspecialchars($Row["status"]) . "</span>";
-            if($Row["status_reason"] != "")
-            {
-                $Info .= " (" . htmlspecialchars($Row["status_reason"]) . ", " . date("d M Y", strtotime($Row["status_date"])) . ")";
-            }
-        }
-        else
-        {
-            $Info = "* Bus not found";
-        }
-    }
-
-    echo $Info;
-    exit();
 }
 
 $Bus = $Status = $Reason = $StatusDate = "";
