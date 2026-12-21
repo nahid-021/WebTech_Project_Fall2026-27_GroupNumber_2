@@ -1,3 +1,6 @@
+<?php
+require_once __DIR__ . "/../../Controller/TimetableController.php";
+?>
 <!DOCTYPE html>
 <html lang="en-US">
     <head>
@@ -40,34 +43,15 @@
                                     <th> Conductor </th>
                                     <th> Status </th>
                                 </tr>
+                                <?php foreach($FromDhaka as $Item) { ?>
                                 <tr>
-                                    <td> 06:30 AM </td>
-                                    <td> DH-1015 (Non-AC) </td>
-                                    <td> Ishrak </td>
-                                    <td> Ishtiak </td>
-                                    <td class="ok"> On Time </td>
+                                    <td> <?php echo date("h:i A", strtotime($Item["depart_time"])); ?> </td>
+                                    <td> <?php echo htmlspecialchars($Item["bus_no"]); ?> (<?php echo htmlspecialchars($Item["service_type"]); ?>) </td>
+                                    <td> <?php echo $Item["driver"] == "" ? "Not Assigned" : htmlspecialchars($Item["driver"]); ?> </td>
+                                    <td> <?php echo $Item["conductor"] == "" ? "Not Assigned" : htmlspecialchars($Item["conductor"]); ?> </td>
+                                    <td class="<?php echo tripClass($Item["status"]); ?>"> <?php echo htmlspecialchars($Item["status"]); ?> </td>
                                 </tr>
-                                <tr>
-                                    <td> 09:30 AM </td>
-                                    <td> DH-1034 (Non-AC) </td>
-                                    <td> Nhiyan </td>
-                                    <td> Nawmi </td>
-                                    <td class="late"> Delayed </td>
-                                </tr>
-                                <tr>
-                                    <td> 01:00 PM </td>
-                                    <td> DH-1040 (AC) </td>
-                                    <td> Saba </td>
-                                    <td> Shammi </td>
-                                    <td class="ok"> On Time </td>
-                                </tr>
-                                <tr>
-                                    <td> 11:00 PM </td>
-                                    <td> DH-1008 (AC) </td>
-                                    <td> Not Assigned </td>
-                                    <td> Not Assigned </td>
-                                    <td class="none"> No Driver </td>
-                                </tr>
+                                <?php } ?>
                             </table>
                         </td>
 
@@ -81,113 +65,80 @@
                                     <th> Conductor </th>
                                     <th> Status </th>
                                 </tr>
+                                <?php foreach($FromRangpur as $Item) { ?>
                                 <tr>
-                                    <td> 06:30 AM </td>
-                                    <td> RG-2030 (Non-AC) </td>
-                                    <td> Naim </td>
-                                    <td> Fahim </td>
-                                    <td class="ok"> On Time </td>
+                                    <td> <?php echo date("h:i A", strtotime($Item["depart_time"])); ?> </td>
+                                    <td> <?php echo htmlspecialchars($Item["bus_no"]); ?> (<?php echo htmlspecialchars($Item["service_type"]); ?>) </td>
+                                    <td> <?php echo $Item["driver"] == "" ? "Not Assigned" : htmlspecialchars($Item["driver"]); ?> </td>
+                                    <td> <?php echo $Item["conductor"] == "" ? "Not Assigned" : htmlspecialchars($Item["conductor"]); ?> </td>
+                                    <td class="<?php echo tripClass($Item["status"]); ?>"> <?php echo htmlspecialchars($Item["status"]); ?> </td>
                                 </tr>
-                                <tr>
-                                    <td> 09:30 AM </td>
-                                    <td> RG-2051 (Non-AC) </td>
-                                    <td> Shuvro </td>
-                                    <td> Bipro </td>
-                                    <td class="ok"> On Time </td>
-                                </tr>
-                                <tr>
-                                    <td> 01:00 PM </td>
-                                    <td> RG-2060 (AC) </td>
-                                    <td> Zemam </td>
-                                    <td> Abeg </td>
-                                    <td class="ok"> On Time </td>
-                                </tr>
-                                <tr>
-                                    <td> 11:00 PM </td>
-                                    <td> RG-2012 (AC) </td>
-                                    <td> Not Assigned </td>
-                                    <td> Not Assigned </td>
-                                    <td class="none"> No Driver </td>
-                                </tr>
+                                <?php } ?>
                             </table>
                         </td>
                     </tr>
                 </table>
             </fieldset>
 
-            <form onsubmit="return collect_data()" novalidate>
+            <form method="post" action="">
                 <fieldset>
                     <legend> Assign a Bus to a Departure </legend>
                     <table>
                         <tr>
-                            <td> <label for="Route"> Route </label> </td>
-                            <td> <select id="Route" name="Route">
-                                     <option value=""> Select Route </option>
-                                     <option value="Dhaka - Rangpur"> Dhaka - Rangpur </option>
-                                     <option value="Dhaka - Noakhali"> Dhaka - Noakhali </option>
-                                     <option value="Dhaka - Sylhet"> Dhaka - Sylhet </option>
-                                 </select>
-                                 <p id="RouteError"> </p> </td>
-                        </tr>
-
-                        <tr>
                             <td> <label> Direction </label> </td>
-                            <td> <input type="radio" id="FromDhaka" name="Direction" value="From Dhaka"> From Dhaka
-                                 <input type="radio" id="ToDhaka" name="Direction" value="To Dhaka"> To Dhaka (return)
-                                 <p id="DirectionError"> </p> </td>
+                            <td> <input type="radio" id="FromDhaka" name="Direction" value="Dhaka to Rangpur" <?php if($Direction == "Dhaka to Rangpur") echo "checked"; ?>> From Dhaka
+                                 <input type="radio" id="ToDhaka" name="Direction" value="Rangpur to Dhaka" <?php if($Direction == "Rangpur to Dhaka") echo "checked"; ?>> To Dhaka (return)
+                                 <p id="DirectionError"> <?php echo $DirectionError; ?> </p> </td>
                         </tr>
 
                         <tr>
                             <td> <label for="Time"> Departure Time </label> </td>
-                            <td> <input type="time" id="Time" name="Time">
-                                 <p id="TimeError"> </p> </td>
+                            <td> <input type="time" id="Time" name="Time" value="<?php echo htmlspecialchars($Time); ?>">
+                                 <p id="TimeError"> <?php echo $TimeError; ?> </p> </td>
                         </tr>
 
                         <tr>
                             <td> <label for="Bus"> Bus </label> </td>
-                            <td> <select id="Bus" name="Bus">
+                            <td> <select id="Bus" name="Bus" onchange="CheckTrips()">
                                      <option value=""> Select Bus </option>
-                                     <option value="DH-1008 (AC)"> DH-1008 (AC) </option>
-                                     <option value="DH-1015 (Non-AC)"> DH-1015 (Non-AC) </option>
-                                     <option value="DH-1021 (AC)"> DH-1021 (AC) </option>
-                                     <option value="DH-1034 (Non-AC)"> DH-1034 (Non-AC) </option>
-                                     <option value="DH-1040 (AC)"> DH-1040 (AC) </option>
-                                     <option value="RG-2012 (AC)"> RG-2012 (AC) </option>
-                                     <option value="RG-2030 (Non-AC)"> RG-2030 (Non-AC) </option>
-                                     <option value="RG-2045 (AC)"> RG-2045 (AC) </option>
-                                     <option value="RG-2051 (Non-AC)"> RG-2051 (Non-AC) </option>
-                                     <option value="RG-2060 (AC)"> RG-2060 (AC) </option>
+                                     <?php foreach($Buses as $Item) { ?>
+                                     <option value="<?php echo htmlspecialchars($Item["bus_no"]); ?>" <?php if($Bus == $Item["bus_no"]) echo "selected"; ?>> <?php echo htmlspecialchars($Item["bus_no"]); ?> (<?php echo htmlspecialchars($Item["service_type"]); ?>) </option>
+                                     <?php } ?>
                                  </select>
-                                 <p id="BusError"> </p> </td>
+                                 <span id="BusInfo"> </span>
+                                 <p id="BusError"> <?php echo $BusError; ?> </p> </td>
                         </tr>
 
                         <tr>
                             <td> <label for="Driver"> Driver </label> </td>
                             <td> <select id="Driver" name="Driver">
                                      <option value=""> Select Driver </option>
-                                     <option value="Rashik"> Rashik (Available) </option>
-                                     <option value="Mahedi"> Mahedi (Available) </option>
-                                     <option value="Shakib"> Shakib (Available) </option>
+                                     <?php foreach($StaffList as $Member) { ?>
+                                     <?php if($Member["position"] == "Driver" && $Member["status"] == "Available") { ?>
+                                     <option value="<?php echo $Member["id"]; ?>" <?php if($Driver == $Member["id"]) echo "selected"; ?>> <?php echo htmlspecialchars($Member["name"]); ?> (Available) </option>
+                                     <?php } ?>
+                                     <?php } ?>
                                  </select>
-                                 <p id="DriverError"> </p> </td>
+                                 <p id="DriverError"> <?php echo $DriverError; ?> </p> </td>
                         </tr>
 
                         <tr>
                             <td> <label for="Conductor"> Conductor </label> </td>
                             <td> <select id="Conductor" name="Conductor">
                                      <option value=""> Select Conductor </option>
-                                     <option value="Ishtiak"> Ishtiak (Available) </option>
-                                     <option value="Raiyan"> Raiyan (Available) </option>
-                                     <option value="Sabrin"> Sabrin (Available) </option>
+                                     <?php foreach($StaffList as $Member) { ?>
+                                     <?php if($Member["position"] == "Conductor" && $Member["status"] == "Available") { ?>
+                                     <option value="<?php echo $Member["id"]; ?>" <?php if($Conductor == $Member["id"]) echo "selected"; ?>> <?php echo htmlspecialchars($Member["name"]); ?> (Available) </option>
+                                     <?php } ?>
+                                     <?php } ?>
                                  </select>
-                                 <p id="ConductorError"> </p> </td>
+                                 <p id="ConductorError"> <?php echo $ConductorError; ?> </p> </td>
                         </tr>
                     </table>
 
                     <br>
                     <input type="submit" value="Assign Bus">
-                    <input type="reset" value="Reset" onclick="clear_messages()">
-                    <h3 class="ok" id="Result"> </h3>
+                    <h3 class="ok" id="Result"> <?php echo htmlspecialchars($Message); ?> </h3>
                 </fieldset>
             </form>
 

@@ -1,4 +1,4 @@
-function CheckBus()
+function CheckTrips()
 {
     let bus = document.getElementById("Bus").value;
     let info = document.getElementById("BusInfo");
@@ -14,7 +14,7 @@ function CheckBus()
             info.innerHTML = "Error " + this.status;
         }
     };
-    xhttp.open("POST", "../../Controller/BusesController.php", true);
+    xhttp.open("POST", "../../Controller/TimetableController.php", true);
     xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-    xhttp.send("checkBus=1&Bus=" + encodeURIComponent(bus));
+    xhttp.send("checkTrips=1&Bus=" + encodeURIComponent(bus));
 }
