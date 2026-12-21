@@ -1,4 +1,5 @@
 <?php
+
 class Database{
     private $host = "localhost";
     private $user = "root";
@@ -91,6 +92,51 @@ class Database{
         $sql = "UPDATE buses SET status = ?, status_reason = ?, status_date = ? WHERE bus_no = ?";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("ssss", $status, $reason, $date, $busNo);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+
+    public function getAllStaff()
+    {
+        $sql = "SELECT name, position, phone, experience_years, status, leave_until, assignment FROM staff ORDER BY id";
+        $result = $this->conn->query($sql);
+        $staff = [];
+        while($row = $result->fetch_assoc())
+        {
+            $staff[] = $row;
+        }
+        return $staff;
+    }
+
+    public function getAllApplications()
+    {
+        $sql = "SELECT id, applicant, position, experience_years, license_no, date_applied, status FROM applications ORDER BY id";
+        $result = $this->conn->query($sql);
+        $applications = [];
+        while($row = $result->fetch_assoc())
+        {
+            $applications[] = $row;
+        }
+        return $applications;
+    }
+
+    public function getApplication($id)
+    {
+        $sql = "SELECT id, applicant, status FROM applications WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $application = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        return $application;
+    }
+
+    public function updateApplicationStatus($id, $status)
+    {
+        $sql = "UPDATE applications SET status = ? WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("si", $status, $id);
         $success = $stmt->execute();
         $stmt->close();
         return $success;
