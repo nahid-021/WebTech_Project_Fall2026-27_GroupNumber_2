@@ -132,6 +132,18 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     {
         exit("Invalid Form Request");
     }
+    if (isset($_POST["checkDriver"]))
+{
+    $id = $_POST["DriverID"] ?? "";
+
+    if ($id === $DriverID)
+    {
+        echo "Driver ID Verified";
+    }
+    
+
+    exit();
+}
 
     $Name = trim($_POST["Name"] ?? "");
     $Phone = trim($_POST["Phone"] ?? "");

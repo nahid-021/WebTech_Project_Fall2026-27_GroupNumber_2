@@ -30,10 +30,15 @@ require_once __DIR__ . "/../../Controller/RegisterController.php";
             <form method="post" action="" novalidate>
 
                 <label for="registerID">Driver ID</label>
-                <input type="text" id="registerID" name="DriverID"
-                    placeholder="Enter Driver ID"
-                    value="<?php echo htmlspecialchars($DriverID); ?>">
-                <div id="IDError" class="error-msg"><?php echo $DriverIDError; ?></div>
+
+<input type="text" id="registerID" name="DriverID"
+       placeholder="Enter Driver ID"
+       value="<?php echo htmlspecialchars($DriverID); ?>"
+       oninput="CheckRegisterID()">
+
+<div id="IDError" class="error-msg">
+    <?php echo $DriverIDError; ?>
+</div>
 
                 <label for="driverName">Full Name</label>
                 <input type="text" id="driverName" name="Name"
@@ -41,11 +46,17 @@ require_once __DIR__ . "/../../Controller/RegisterController.php";
                     value="<?php echo htmlspecialchars($Name); ?>">
                 <div id="NameError" class="error-msg"><?php echo $NameError; ?></div>
 
+               
                 <label for="registerEmail">Email</label>
-                <input type="email" id="registerEmail" name="Email"
-                    placeholder="Enter your Email"
-                    value="<?php echo htmlspecialchars($Email); ?>">
-                <div id="EmailError" class="error-msg"><?php echo $EmailError; ?></div>
+
+<input type="email" id="registerEmail" name="Email"
+       placeholder="Enter your Email"
+       value="<?php echo htmlspecialchars($Email); ?>"
+       oninput="CheckEmail()">
+
+<div id="EmailError" class="error-msg">
+    <?php echo $EmailError; ?>
+</div>
 
                 <label for="registerNumber">Phone Number</label>
                 <input type="tel" id="registerNumber" name="Phone"
@@ -77,7 +88,7 @@ require_once __DIR__ . "/../../Controller/RegisterController.php";
         </div>
 
     </div>
-
+<script src="../DriverJs/CheckDriver.js"></script>
 </body>
 
 </html>

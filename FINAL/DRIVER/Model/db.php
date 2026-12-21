@@ -448,6 +448,33 @@ public function updateDriverProfile($driver_id, $name, $email, $phone)
     $stmt->close();
     return $success;
 }
+//register
+public function checkDriverID($username)
+{
+    $sql = "SELECT driver_id FROM drivers WHERE username = ?";
+    $stmt = $this->conn->prepare($sql);
+    $stmt->bind_param("s", $username);
+    $stmt->execute();
+    $stmt->store_result();
+    $exist = $stmt->num_rows() > 0;
+    $stmt->close();
+
+    return $exist;
+}
+
+
+public function checkDriverEmail($email)
+{
+    $sql = "SELECT driver_id FROM drivers WHERE email = ?";
+    $stmt = $this->conn->prepare($sql);
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $stmt->store_result();
+    $exist = $stmt->num_rows() > 0;
+    $stmt->close();
+
+    return $exist;
+}
 
 }
 ?>

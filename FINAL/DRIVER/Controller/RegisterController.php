@@ -128,6 +128,66 @@ $PasswordError = "";
 $ConfirmPasswordError = "";
 
 $Message = "";
+if(isset($_SESSION["register_message"]))
+{
+    $Message = $_SESSION["register_message"];
+    unset($_SESSION["register_message"]);
+}
+
+if(isset($_POST["checkDriver"]))
+{
+    $DriverID = trim($_POST["DriverID"] ?? "");
+
+    $DriverIDError = validateDriverID($DriverID);
+
+    if($DriverIDError != "")
+    {
+        echo $DriverIDError;
+    }
+    else
+    {
+        $db = new Database();
+
+        if($db->checkDriverID($DriverID))
+        {
+            echo "Driver ID Already Exists";
+        }
+        else
+        {
+            echo "Driver ID Is unAvailable";
+        }
+    }
+
+    exit();
+}
+
+
+if(isset($_POST["checkEmail"]))
+{
+    $Email = trim($_POST["Email"] ?? "");
+
+    $EmailError = validateEmail($Email);
+
+    if($EmailError != "")
+    {
+        echo $EmailError;
+    }
+    else
+    {
+        $db = new Database();
+
+        if($db->checkDriverEmail($Email))
+        {
+            echo "Email Already Exists";
+        }
+        else
+        {
+            echo "Email Is unAvailable";
+        }
+    }
+
+    exit();
+}
 
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
@@ -171,7 +231,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                 setcookie("driver_name", $Name, 0, "/");
                 setcookie("driver_count", $db->countDrivers(), 0, "/");
 
-                header("Location: dashboard.html");
+                header("Location: login.php");
                 exit();
             }
             else

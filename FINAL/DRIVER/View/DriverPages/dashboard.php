@@ -93,14 +93,17 @@ require_once __DIR__ . "/../../Controller/DashboardController.php";
                     <input type="hidden" name="profile_token" value="<?php echo htmlspecialchars($ProfileToken); ?>">
 
 
-                    <div class="form-group">
+                
+<div class="form-group">
 
-                        <label for="DriverID">Driver ID</label>
+    <label for="DriverID">Driver ID</label>
 
-                        <input type="text" id="DriverID" name="DriverID" value="<?php echo htmlspecialchars($DriverID); ?>" readonly>
+    <input type="text" id="DriverID" name="DriverID" value="<?php echo htmlspecialchars($DriverID); ?>" readonly onfocus="CheckDriver()">
 
-                    </div>
+    <span id="driverresponse" class="error-msg">
+    </span>
 
+</div>
 
                     <div class="form-group">
 
@@ -171,6 +174,7 @@ require_once __DIR__ . "/../../Controller/DashboardController.php";
             <p>2026 BusSheba. All Rights Reserved.</p>
 
         </footer>
+        <script src="../DriverJs/CheckDriver.js"></script>
 
     </body>
 
