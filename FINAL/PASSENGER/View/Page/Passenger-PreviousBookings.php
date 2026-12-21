@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . "/../../Controller/PreviousBookingsController.php";
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,34 +41,55 @@
 
 <div class="history-section">
 
-        <div class="history-filter">
+        
 
-            <h3>Ticket History</h3>
+        
+<div class="ticket-history">
 
-            <div class="search-box">
-                <label for="search">Search</label>
-                <input type="text" id="search" name="search" placeholder="Route or bus name">
+    <h3>Booking History</h3>
 
-            </div>
+    <table class="booking-table">
 
-            <div class="sits-box">
-                <label for="sits">Sits</label>
-                <select id="sits" name="sits">
-                    <option>1</option>
-                    <option>2</option>
-                    <option>3</option>
-                    <option>4</option>
-                </select>
+        <tr>
+            <th>Passenger Name</th>
+            <th>Bus Number</th>
+            <th>Journey Date</th>
+            <th>Seats</th>
+            <th>Total Price</th>
+        </tr>
 
-            </div>
+        <?php
+        if(count($Bookings) > 0)
+        {
+            foreach($Bookings as $Booking)
+            {
+                ?>
 
-            <input type="button" class="filter-button" value="Filter">
+                <tr>
+                    <td><?php echo htmlspecialchars($Booking["passenger_name"]); ?></td>
 
-        </div>
+                    <td><?php echo htmlspecialchars($Booking["bus_no"]); ?></td>
 
-        <div class="ticket-history">
+                    <td><?php echo date("d M Y", strtotime($Booking["journey_date"])); ?></td>
 
-        </div>
+                    <td><?php echo htmlspecialchars($Booking["seats"]); ?></td>
+
+                    <td><?php echo htmlspecialchars($Booking["total_price"]); ?> Taka</td>
+                </tr>
+
+                <?php
+            }
+        }
+        else
+        {
+            echo "<tr><td colspan='5'>No Previous Bookings Found</td></tr>";
+        }
+        ?>
+
+    </table>
+
+</div>
+
 
     </div>
 

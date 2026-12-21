@@ -30,6 +30,13 @@ require_once __DIR__ . "/../../Controller/PaymentController.php";
         <p>Review and Confirm Your Payment</p>
     </div>
 
+<form action="" method="POST">
+    <input type="hidden" name="bus_no" value="<?php echo htmlspecialchars($Bus["bus_no"] ?? ''); ?>">
+    <input type="hidden" name="date" value="<?php echo htmlspecialchars($Bus["last_updated"] ?? ''); ?>">
+
+
+
+
     <div class="booking-section">
     <div class="booking-details">
 
@@ -89,10 +96,12 @@ require_once __DIR__ . "/../../Controller/PaymentController.php";
 
     
 <div class="confirm">
-<input type="button" class="confirm-button" value="Proceed to Confirm & Pay" onclick="window.location.href='Passenger-MyTicket.php'">
+    <input type="submit" class="confirm-button" value="Proceed to Confirm & Pay">
 </div>
     
 </div>
+
+</form>
 
 <div class="footer">
     <p class="copyright">&copy; 2026 BusSheba |</p>

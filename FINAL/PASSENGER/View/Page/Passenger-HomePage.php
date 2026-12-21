@@ -24,8 +24,9 @@ require_once __DIR__ . "/../../Controller/HomePageController.php";
         <a href="Passenger-BusRatings.php">Bus Ratings</a>
         <a href="Passenger-Reviews.php">Reviews</a>
 
-        <a href="Passenger-EditProfile.php" class="edit-profile">Edit Profile</a>
+        
         <a href="../../Controller/LogoutController.php" class="signout">Sign Out</a>
+        <a href="Passenger-EditProfile.php" class="edit-profile">Edit Profile</a>
     </div>
 
     

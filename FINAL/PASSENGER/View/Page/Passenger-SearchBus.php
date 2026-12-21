@@ -1,8 +1,6 @@
 
 <?php
-
 require_once __DIR__ . "/../../Controller/SearchBusController.php";
-
 ?>
 
 <!DOCTYPE html>
@@ -12,6 +10,7 @@ require_once __DIR__ . "/../../Controller/SearchBusController.php";
     <link rel="stylesheet" href="../Design/Passenger-SearchBus.css">
     <title>Search Buses</title>
 </head>
+
 <body>
 
     <div class="topnav">
@@ -26,17 +25,20 @@ require_once __DIR__ . "/../../Controller/SearchBusController.php";
         <a href="Passenger-BusRatings.php">Bus Ratings</a>
         <a href="Passenger-Reviews.php">Reviews</a>
 
-        <a href="Passenger-EditProfile.php" class="edit-profile">Edit Profile</a>
-        <a href="../../Controller/LogoutController.php" class="signout"> Sign Out </a>
+        <a href="../../Controller/LogoutController.php" class="signout">
+            Sign Out
+        </a>
+
+        <a href="Passenger-EditProfile.php" class="edit-profile">
+            Edit Profile
+        </a>
 
     </div>
 
 
     <div class="header">
-
-        <h2>Find your preffered Bus</h2>
+        <h2>Find your preferred Bus</h2>
         <p>Book Bus Tickets from us at Your Best Deal</p>
-
     </div>
 
 
@@ -50,82 +52,82 @@ require_once __DIR__ . "/../../Controller/SearchBusController.php";
 
                 <?php
 
-                if($SearchSubmitted)
+                if(count($Buses) > 0)
                 {
-                    if(count($Buses) > 0)
+                    foreach($Buses as $Bus)
                     {
-                        foreach($Buses as $Bus)
-                        {
-                            ?>
+                        ?>
 
-                            <div class="bus-card">
+                        <div class="bus-card">
 
-                                <div class="bus-info">
+                            <div class="bus-info">
 
-                                    <h4>
-                                        Bus Number:
-                                        <?php echo htmlspecialchars($Bus["bus_no"]); ?>
-                                    </h4>
+                                <h4>
+                                    Bus Number:
+                                    <?php echo htmlspecialchars($Bus["bus_no"]); ?>
+                                </h4>
 
-                                    <p>
-                                        From:
-                                        <?php echo htmlspecialchars($Bus["route"]); ?>
-                                    </p>
+                                <p>
+                                    From:
+                                    <?php echo htmlspecialchars($Bus["route"]); ?>
+                                </p>
 
-                                    <p>
-                                        To:
-                                        <?php echo htmlspecialchars($Bus["destination"]); ?>
-                                    </p>
+                                <p>
+                                    To:
+                                    <?php echo htmlspecialchars($Bus["destination"]); ?>
+                                </p>
 
-                                    <p>
-                                        Journey Date:
-                                        <?php echo date("d M Y", strtotime($Bus["last_updated"])); ?>
-                                    </p>
+                                <p>
+                                    Journey Date:
+                                    <?php echo date("d M Y", strtotime($Bus["last_updated"])); ?>
+                                </p>
 
-                                    <p>
-                                        Departure Time:
-                                        <?php echo date("h:i A", strtotime($Bus["depart_time"])); ?>
-                                    </p>
+                                <p>
+                                    Departure Time:
+                                    <?php echo date("h:i A", strtotime($Bus["depart_time"])); ?>
+                                </p>
 
-                                    <p>
-                                        Bus Type:
-                                        <?php echo htmlspecialchars($Bus["service_type"]); ?>
-                                    </p>
+                                <p>
+                                    Bus Type:
+                                    <?php echo htmlspecialchars($Bus["service_type"]); ?>
+                                </p>
 
-                                    <p>
-                                        Ticket Price:
-                                        <?php echo htmlspecialchars($Bus["ticket_price"]); ?> Taka
-                                    </p>
+                                <p>
+                                    Ticket Price:
+                                    <?php echo htmlspecialchars($Bus["ticket_price"]); ?> Taka
+                                </p>
 
-                               </div>
+                            </div>
 
-<form action="Passenger-PaymentPage.php" method="GET">
 
-    <input type="hidden" name="bus_no"
-        value="<?php echo htmlspecialchars($Bus["bus_no"]); ?>">
+                            <form action="Passenger-PaymentPage.php" method="GET">
 
-    <input type="hidden" name="date"
-        value="<?php echo htmlspecialchars($Bus["last_updated"]); ?>">
+                                <input
+                                    type="hidden"
+                                    name="bus_no"
+                                    value="<?php echo htmlspecialchars($Bus["bus_no"]); ?>"
+                                >
 
-    <button type="submit" class="select-button">
-        Select Bus
-    </button>
+                                <input
+                                    type="hidden"
+                                    name="date"
+                                    value="<?php echo htmlspecialchars($Bus["last_updated"]); ?>"
+                                >
 
-</form>
+                                <button type="submit" class="select-button">
+                                    Select Bus
+                                </button>
 
-</div>
+                            </form>
 
-<?php
-                        }
-                    }
-                    else
-                    {
-                        echo "<p>No buses available for your selected route and date.</p>";
+                        </div>
+
+                        <?php
                     }
                 }
                 else
                 {
-                    echo "<p>Please search for buses from the Home page.</p>";
+                    echo "<p>No buses available.</p>";
                 }
 
                 ?>
@@ -140,11 +142,10 @@ require_once __DIR__ . "/../../Controller/SearchBusController.php";
     <div class="footer">
 
         <p class="copyright">&copy; 2026 BusSheba |</p>
+
         <p class="rights">All Rights Reserved.</p>
 
     </div>
-
-    
 
 </body>
 </html>

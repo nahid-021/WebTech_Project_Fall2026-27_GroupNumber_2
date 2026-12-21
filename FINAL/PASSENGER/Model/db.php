@@ -271,6 +271,46 @@ public function searchBuses($From, $To, $Date)
 }
 
 
+public function getAllBuses()
+{
+    $sql = "SELECT
+                buses.bus_no,
+                fares.route,
+                fares.destination,
+                fares.last_updated,
+                buses.service_type,
+                trips.depart_time,
+                CASE
+                    WHEN buses.service_type = 'AC' THEN fares.ac_fare
+                    ELSE fares.non_ac_fare
+                END AS ticket_price
+            FROM buses
+            INNER JOIN trips
+                ON buses.bus_no = trips.bus_no
+            INNER JOIN fares
+                ON trips.direction = CONCAT(fares.route, ' to ', fares.destination)
+            WHERE buses.status = 'Active'
+                AND trips.status IN ('On Time', 'Delayed')";
+
+    $result = $this->conn->query($sql);
+
+    $Buses = [];
+
+    if($result)
+    {
+        while($row = $result->fetch_assoc())
+        {
+            $Buses[] = $row;
+        }
+
+        $result->free();
+    }
+
+    return $Buses;
+}
+
+
+
 public function getBusDetails($BusNo, $Date)
 {
     $sql = "SELECT
@@ -303,6 +343,49 @@ public function getBusDetails($BusNo, $Date)
     $stmt->close();
 
     return $Bus;
+}
+
+
+
+public function createBooking($passenger_name, $bus_no, $journey_date, $seats, $total_price)
+{
+    $sql = "INSERT INTO bookings (passenger_name, bus_no, journey_date, seats, total_price)
+            VALUES (?, ?, ?, ?, ?)";
+
+    $stmt = $this->conn->prepare($sql);
+
+    $stmt->bind_param("sssid", $passenger_name, $bus_no, $journey_date, $seats, $total_price);
+
+    $success = $stmt->execute();
+
+    $stmt->close();
+
+    return $success;
+}
+
+
+
+public function getBookings()
+{
+    $sql = "SELECT passenger_name, bus_no, journey_date, seats, total_price
+            FROM bookings
+            ORDER BY journey_date DESC";
+
+    $result = $this->conn->query($sql);
+
+    $Bookings = [];
+
+    if($result)
+    {
+        while($row = $result->fetch_assoc())
+        {
+            $Bookings[] = $row;
+        }
+
+        $result->free();
+    }
+
+    return $Bookings;
 }
 
 

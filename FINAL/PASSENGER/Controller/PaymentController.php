@@ -1,11 +1,49 @@
+
 <?php
+
+session_start();
 
 require_once __DIR__ . "/../Model/db.php";
 
 $Bus = null;
 $TicketPrice = 0;
 
-if(isset($_GET["bus_no"]) && isset($_GET["date"]))
+if(empty($_SESSION["loged_in"]))
+{
+    header("Location: Passenger-LoginPage.php");
+    exit();
+}
+
+if($_SERVER["REQUEST_METHOD"] == "POST")
+{
+    $BusNo = trim($_POST["bus_no"] ?? "");
+    $Date = trim($_POST["date"] ?? "");
+    $Seats = (int)($_POST["seats"] ?? 0);
+
+    if($BusNo != "" && $Date != "" && $Seats >= 1 && $Seats <= 4)
+    {
+        $db = new Database();
+
+        $Bus = $db->getBusDetails($BusNo, $Date);
+
+        if($Bus)
+        {
+            $TicketPrice = $Bus["ticket_price"];
+            $TotalPrice = $TicketPrice * $Seats;
+
+            $PassengerName = $_SESSION["name"];
+
+            if($db->createBooking($PassengerName, $BusNo, $Date, $Seats, $TotalPrice))
+            {
+                header("Location: /WebTech_Project_Fall2026-27_GroupNumber_2/FINAL/PASSENGER/View/Page/Passenger-MyTicket.php");
+                exit();
+            }
+        }
+    }
+
+    $Message = "Booking could not be completed.";
+}
+else if(isset($_GET["bus_no"]) && isset($_GET["date"]))
 {
     $BusNo = trim($_GET["bus_no"]);
     $Date = trim($_GET["date"]);

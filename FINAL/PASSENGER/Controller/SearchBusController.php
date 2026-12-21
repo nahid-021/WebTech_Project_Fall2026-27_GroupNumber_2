@@ -4,18 +4,18 @@
 require_once __DIR__ . "/../Model/db.php";
 
 // Initialize Variables
-
 $From = "";
 $To = "";
 $Date = "";
-
 $Buses = [];
-
 $SearchSubmitted = false;
 
+$db = new Database();
+
+// Load all buses by default
+$Buses = $db->getAllBuses();
 
 // Check Search Submission
-
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "GET" &&
    (isset($_GET["from"]) || isset($_GET["to"]) || isset($_GET["date"])))
 {
@@ -27,9 +27,11 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "GET" &&
 
     if($From != "" && $To != "" && $Date != "")
     {
-        $db = new Database();
-
         $Buses = $db->searchBuses($From, $To, $Date);
+    }
+    else
+    {
+        $Buses = [];
     }
 }
 
