@@ -248,7 +248,7 @@ public function searchBuses($From, $To, $Date)
             WHERE fares.route = ?
                 AND fares.destination = ?
                 AND fares.last_updated = ?
-                AND buses.status = 'Active'";
+                AND trips.status IN ('On Time', 'Delayed')";
 
     $stmt = $this->conn->prepare($sql);
 
@@ -289,7 +289,7 @@ public function getAllBuses()
                 ON buses.bus_no = trips.bus_no
             INNER JOIN fares
                 ON trips.direction = CONCAT(fares.route, ' to ', fares.destination)
-            WHERE buses.status = 'Active'
+            
                 AND trips.status IN ('On Time', 'Delayed')";
 
     $result = $this->conn->query($sql);
@@ -327,7 +327,6 @@ public function getBusDetails($BusNo, $Date)
                 ON trips.direction = CONCAT(fares.route, ' to ', fares.destination)
             WHERE buses.bus_no = ?
                 AND fares.last_updated = ?
-                AND buses.status = 'Active'
                 AND trips.status IN ('On Time', 'Delayed')";
 
     $stmt = $this->conn->prepare($sql);
