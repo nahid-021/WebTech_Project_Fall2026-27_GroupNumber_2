@@ -227,6 +227,49 @@ public function deleteUser($passenger_id)
     return $success;
 }
 
+public function searchBuses($From, $To, $Date)
+{
+    $sql = "SELECT
+                buses.bus_no,
+                fares.route,
+                fares.destination,
+                fares.last_updated,
+                buses.service_type,
+                trips.depart_time,
+                CASE
+                    WHEN buses.service_type = 'AC' THEN fares.ac_fare
+                    ELSE fares.non_ac_fare
+                END AS ticket_price
+            FROM buses
+            INNER JOIN trips
+                ON buses.bus_no = trips.bus_no
+            INNER JOIN fares
+                ON trips.direction = CONCAT(fares.route, ' to ', fares.destination)
+            WHERE fares.route = ?
+                AND fares.destination = ?
+                AND fares.last_updated = ?
+                AND buses.status = 'Active'";
+
+    $stmt = $this->conn->prepare($sql);
+
+    $stmt->bind_param("sss", $From, $To, $Date);
+
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+
+    $Buses = [];
+
+    while($row = $result->fetch_assoc())
+    {
+        $Buses[] = $row;
+    }
+
+    $stmt->close();
+
+    return $Buses;
+}
+
 
 
 

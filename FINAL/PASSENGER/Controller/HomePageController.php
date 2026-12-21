@@ -60,7 +60,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "GET" && isset($_GET["search"]))
 
         if($FromError == "" && $ToError == "" && $DateError == "")
         {
-            header("Location: ../View/Page/Passenger-SearchBus.php?from=" . urlencode($From) . "&to=" . urlencode($To) . "&date=" . urlencode($Date));
+            header("Location: /WebTech_Project_Fall2026-27_GroupNumber_2/FINAL/PASSENGER/View/Page/Passenger-SearchBus.php?from=" . urlencode($From) . "&to=" . urlencode($To) . "&date=" . urlencode($Date));
             exit();
         }
 
