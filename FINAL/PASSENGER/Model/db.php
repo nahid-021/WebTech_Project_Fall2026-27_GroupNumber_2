@@ -271,6 +271,40 @@ public function searchBuses($From, $To, $Date)
 }
 
 
+public function getBusDetails($BusNo, $Date)
+{
+    $sql = "SELECT
+                buses.bus_no,
+                fares.last_updated,
+                CASE
+                    WHEN buses.service_type = 'AC' THEN fares.ac_fare
+                    ELSE fares.non_ac_fare
+                END AS ticket_price
+            FROM buses
+            INNER JOIN trips
+                ON buses.bus_no = trips.bus_no
+            INNER JOIN fares
+                ON trips.direction = CONCAT(fares.route, ' to ', fares.destination)
+            WHERE buses.bus_no = ?
+                AND fares.last_updated = ?
+                AND buses.status = 'Active'
+                AND trips.status IN ('On Time', 'Delayed')";
+
+    $stmt = $this->conn->prepare($sql);
+
+    $stmt->bind_param("ss", $BusNo, $Date);
+
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+
+    $Bus = $result->fetch_assoc();
+
+    $stmt->close();
+
+    return $Bus;
+}
+
 
 
 

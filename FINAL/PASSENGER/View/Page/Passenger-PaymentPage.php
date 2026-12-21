@@ -1,22 +1,25 @@
+<?php
+require_once __DIR__ . "/../../Controller/PaymentController.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="../Design/Passenger-PaymentPage.css">
-    <script src="../JS/Passenger-PaymentPage.js"></script>
+    <script src="../JS/Passenger-Payment.js"></script>
     <title>Payment Page</title>
 </head>
 <body>
 
     <div class="topnav">
     <a href="" class="logo">
-        <img src="../Assets/logo.jpg" alt="">
+        <img src="../../Assets/logo.jpg" alt="">
     </a>
-    <a href="Passenger-HomePage.html">Home</a>
-    <a href="Passenger-SearchBus.html">Search Buses</a>
-    <a href="Passenger-PreviousBookings.html">Previous Bookings</a>
-    <a href="Passenger-BusRatings.html">Bus Ratings</a>
-    <a href="Passenger-Reviews.html">Reviews</a>
+    <a href="Passenger-HomePage.php">Home</a>
+    <a href="Passenger-SearchBus.php">Search Buses</a>
+    <a href="Passenger-PreviousBookings.php">Previous Bookings</a>
+    <a href="Passenger-BusRatings.php">Bus Ratings</a>
+    <a href="Passenger-Reviews.php">Reviews</a>
 
     <a href="../../Controller/LogoutController.php" class="signout"> Sign Out </a>
 
@@ -35,7 +38,7 @@
             <h4>Passenger Details</h4>
             <p>Number of Seats (max 4)</p>
 
-<select class="seat-number" name="seats">
+<select class="seat-number" name="seats" id="seatNumber" onchange="calculateTotal()">
     <option value="1">1 Seat</option>
     <option value="2">2 Seats</option>
     <option value="3">3 Seats</option>
@@ -72,19 +75,21 @@
 
     <div class="subtotal-field">
         <p>Subtotal</p>
-        <h4>0</h4>
+        <h4 id="subtotal">0</h4>
     </div>
 
     <div class="total-field">
         <p>Total</p>
-        <h4>0</h4>
+        <h4 id="total">
+            <?php echo htmlspecialchars($TicketPrice); ?> Taka
+        </h4>
     </div>
 
 </div>
 
     
 <div class="confirm">
-    <input type="button" class="confirm-button" value="Proceed to Confirm & Pay" onclick="collect_data()">
+<input type="button" class="confirm-button" value="Proceed to Confirm & Pay" onclick="window.location.href='Passenger-MyTicket.php'">
 </div>
     
 </div>
@@ -93,6 +98,10 @@
     <p class="copyright">&copy; 2026 BusSheba |</p>
     <p class="rights">All Rights Reserved.</p>
 </div>
+
+<script>
+    calculateTotal();
+</script>
 
 </body>
 </html>
