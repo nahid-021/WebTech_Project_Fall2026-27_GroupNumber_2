@@ -1,9 +1,10 @@
+
 <?php
 
 $servername = "localhost";
 $username = "root";
 $dbPassword = "";
-$dbname = "bussheba_db";
+$dbname = "registration";
 
 $conn = new mysqli(
     $servername,
@@ -12,8 +13,7 @@ $conn = new mysqli(
     $dbname
 );
 
-if ($conn->connect_error)
-{
+if ($conn->connect_error) {
     die("Database Connection Failed");
 }
 

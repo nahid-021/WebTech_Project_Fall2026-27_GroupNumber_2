@@ -1,350 +1,18 @@
 
+
+
 console.log("Manager Dashboard JS Connected");
 
 
-
-
-let PARTS_KEY = "busShebaParts";
-let REQUESTS_KEY = "busShebaRequests";
-let SERVICES_KEY = "busShebaServices";
-let BUSES_KEY = "busShebaBuses";
-
-
-
-
-if (localStorage.getItem(PARTS_KEY) == null) {
-
-    let partsList = [
-        {
-            name: "Engine Oil",
-            stock: 0,
-            price: 10
-        }
-    ];
-
-    localStorage.setItem(PARTS_KEY, JSON.stringify(partsList));
-}
-
-
-
-
-if (localStorage.getItem(REQUESTS_KEY) == null) {
-
-    let requestList = [];
-
-    localStorage.setItem(REQUESTS_KEY, JSON.stringify(requestList));
-}
-
-
-
-
-if (localStorage.getItem(SERVICES_KEY) == null) {
-
-    let serviceList = [
-        {
-            bus: "Green Line (DHAKA-BA-1234)",
-            date: "2026-09-16",
-            workDone: "Regular servicing",
-            laborCost: 100,
-            partsCost: 10
-        }
-    ];
-
-    localStorage.setItem(SERVICES_KEY, JSON.stringify(serviceList));
-}
-
-
-
-
-if (localStorage.getItem(BUSES_KEY) == null) {
-
-    let busList = [];
-
-    localStorage.setItem(BUSES_KEY, JSON.stringify(busList));
-}
-
-
-
-
-let partsList = JSON.parse(localStorage.getItem(PARTS_KEY)) || [];
-
-let requestList = JSON.parse(localStorage.getItem(REQUESTS_KEY)) || [];
-
-let serviceList = JSON.parse(localStorage.getItem(SERVICES_KEY)) || [];
-
-let busList = JSON.parse(localStorage.getItem(BUSES_KEY)) || [];
-
-
-
-
+// Format currency
 function formatMoney(amount) {
 
-    return "৳" + Number(amount).toFixed(2);
+    return "৳" + Number(amount || 0).toFixed(2);
 
 }
 
 
-
-
-function validateBusService(bus) {
-
-    if (bus.needsService == true) {
-        return true;
-    }
-
-    if (bus.nextServiceDate != null &&
-        bus.nextServiceDate <= new Date().toISOString().split("T")[0]) {
-
-        return true;
-    }
-
-    return false;
-
-}
-
-
-
-function showBusesNeedingService() {
-
-    let Count = document.getElementById("buses");
-
-    let total = 0;
-
-    for (let i = 0; i < busList.length; i++) {
-
-        if (validateBusService(busList[i]) == true) {
-
-            total++;
-
-        }
-
-    }
-
-    Count.innerHTML = total;
-
-}
-
-
-
-
-function validateRequest(request) {
-
-    let status = request.status.toLowerCase();
-
-    if (status == "pending" || status == "in progress") {
-
-        return true;
-
-    }
-
-    return false;
-
-}
-
-
-
-
-function showOpenRequests() {
-
-    let Count = document.getElementById("requests");
-
-    let Table = document.getElementById("openRequests");
-
-    let total = 0;
-
-    let output = "";
-
-    for (let i = 0; i < requestList.length; i++) {
-
-        if (validateRequest(requestList[i]) == true) {
-
-            output +=
-                "<tr>" +
-                "<td>" + escapeHTML(requestList[i].bus) + "</td>" +
-                "<td>" + escapeHTML(requestList[i].issue) + "</td>" +
-                "<td><span class='status pending'>" +
-                escapeHTML(requestList[i].status) +
-                "</span></td>" +
-                "</tr>";
-
-            total++;
-
-        }
-
-    }
-
-    Count.innerHTML = total;
-
-    if (total == 0) {
-
-        Table.innerHTML = "No open requests right now.";
-
-    }
-
-    else {
-
-        Table.innerHTML =
-            "<table>" +
-            "<thead>" +
-            "<tr>" +
-            "<th>Bus</th>" +
-            "<th>Issue</th>" +
-            "<th>Status</th>" +
-            "</tr>" +
-            "</thead>" +
-            "<tbody>" +
-            output +
-            "</tbody>" +
-            "</table>";
-
-    }
-
-}
-
-
-
-
-function showServiceAlerts() {
-
-    let Alert = document.getElementById("serviceAlert");
-
-    let output = "";
-
-    let total = 0;
-
-    for (let i = 0; i < busList.length; i++) {
-
-        if (validateBusService(busList[i]) == true) {
-
-            output +=
-                "<p>" +
-                "<strong>" + escapeHTML(busList[i].name) + "</strong>" +
-                " - Service required" +
-                "</p>";
-
-            total++;
-
-        }
-
-    }
-
-    if (total == 0) {
-
-        Alert.innerHTML = "No buses currently need servicing.";
-
-    }
-
-    else {
-
-        Alert.innerHTML = output;
-
-    }
-
-}
-
-
-
-
-function validateLowStock(part) {
-
-    if (Number(part.stock) <= 5) {
-
-        return true;
-
-    }
-
-    return false;
-
-}
-
-
-
-
-function showLowStockParts() {
-
-    let Table = document.getElementById("partsTable");
-
-    let Count = document.getElementById("lowStock");
-
-    let total = 0;
-
-    let output = "";
-
-    for (let i = 0; i < partsList.length; i++) {
-
-        if (validateLowStock(partsList[i]) == true) {
-
-            output +=
-                "<tr>" +
-                "<td>" + escapeHTML(partsList[i].name) + "</td>" +
-                "<td>" +
-                Number(partsList[i].stock) +
-                " <span class='low'>Low</span>" +
-                "</td>" +
-                "<td>" + formatMoney(partsList[i].price) + "</td>" +
-                "</tr>";
-
-            total++;
-
-        }
-
-    }
-
-    Count.innerHTML = total;
-
-    if (total == 0) {
-
-        Table.innerHTML =
-            "<tr><td colspan='3'>No low-stock parts available.</td></tr>";
-
-    }
-
-    else {
-
-        Table.innerHTML = output;
-
-    }
-
-}
-
-
-
-
-function calculateMaintenanceCost() {
-
-    let labor = 0;
-
-    let parts = 0;
-
-    let total = 0;
-
-    for (let i = 0; i < serviceList.length; i++) {
-
-        labor += Number(serviceList[i].laborCost) || 0;
-
-        parts += Number(serviceList[i].partsCost) || 0;
-
-    }
-
-    total = labor + parts;
-
-    document.getElementById("laborCost").innerHTML =
-        formatMoney(labor);
-
-    document.getElementById("partsCost").innerHTML =
-        formatMoney(parts);
-
-    document.getElementById("reportTotal").innerHTML =
-        formatMoney(total);
-
-    document.getElementById("totalCost").innerHTML =
-        formatMoney(total);
-
-}
-
-
-
-
+// Prevent HTML injection
 function escapeHTML(value) {
 
     let div = document.createElement("div");
@@ -356,74 +24,240 @@ function escapeHTML(value) {
 }
 
 
+// Display buses needing service
+function showServiceAlerts(buses) {
 
+    const alertBox = document.getElementById("serviceAlert");
 
-function updateDashboard() {
+    if (buses.length === 0) {
 
-    // Reload latest data
+        alertBox.innerHTML =
+            "No buses currently need servicing.";
 
-    partsList = JSON.parse(localStorage.getItem(PARTS_KEY)) || [];
+        return;
 
-    requestList = JSON.parse(localStorage.getItem(REQUESTS_KEY)) || [];
+    }
 
-    serviceList = JSON.parse(localStorage.getItem(SERVICES_KEY)) || [];
+    let output = "";
 
-    busList = JSON.parse(localStorage.getItem(BUSES_KEY)) || [];
+    buses.forEach(function(bus) {
 
+        output +=
+            "<p>" +
+            "<strong>" + escapeHTML(bus.bus_no) + "</strong>" +
+            " - " + escapeHTML(bus.status) +
+            (
+                bus.status_reason
+                    ? " (" + escapeHTML(bus.status_reason) + ")"
+                    : ""
+            ) +
+            "</p>";
 
-    
+    });
 
-    showBusesNeedingService();
-
-    showOpenRequests();
-
-    showServiceAlerts();
-
-    showLowStockParts();
-
-    calculateMaintenanceCost();
+    alertBox.innerHTML = output;
 
 }
 
 
+// Display open maintenance requests
+function showOpenRequests(requests) {
 
+    const count = document.getElementById("requests");
 
-document.getElementById("signout").addEventListener("click", function() {
+    const container = document.getElementById("openRequests");
 
-    let confirmLogout = confirm("Are you sure you want to sign out?");
+    count.textContent = requests.length;
 
-    if (confirmLogout == true) {
+    if (requests.length === 0) {
 
-        alert("You have signed out successfully.");
+        container.innerHTML =
+            "No open requests right now.";
 
-        
-    }
-
-});
-
-
-
-
-window.addEventListener("storage", function(event) {
-
-    if (
-        event.key == PARTS_KEY ||
-        event.key == REQUESTS_KEY ||
-        event.key == SERVICES_KEY ||
-        event.key == BUSES_KEY
-    ) {
-
-        updateDashboard();
+        return;
 
     }
 
-});
+    let output = "";
 
+    output += "<table>";
 
-// Run Dashboard
+    output += "<thead>";
 
-if (document.getElementById("buses") != null) {
+    output += "<tr>";
+    output += "<th>Bus</th>";
+    output += "<th>Issue</th>";
+    output += "<th>Status</th>";
+    output += "</tr>";
 
-    updateDashboard();
+    output += "</thead>";
+
+    output += "<tbody>";
+
+    requests.forEach(function(request) {
+
+        output += "<tr>";
+
+        output +=
+            "<td>" + escapeHTML(request.bus) + "</td>";
+
+        output +=
+            "<td>" + escapeHTML(request.issue) + "</td>";
+
+        output +=
+            "<td><span class='status pending'>" +
+            escapeHTML(request.status) +
+            "</span></td>";
+
+        output += "</tr>";
+
+    });
+
+    output += "</tbody>";
+
+    output += "</table>";
+
+    container.innerHTML = output;
 
 }
+
+
+// Display low stock parts
+function showLowStockParts(parts) {
+
+    const count = document.getElementById("lowStock");
+
+    const table = document.getElementById("partsTable");
+
+    count.textContent = parts.length;
+
+    if (parts.length === 0) {
+
+        table.innerHTML =
+            "<tr><td colspan='3'>No low-stock parts available.</td></tr>";
+
+        return;
+
+    }
+
+    let output = "";
+
+    parts.forEach(function(part) {
+
+        output += "<tr>";
+
+        output +=
+            "<td>" + escapeHTML(part.part_name) + "</td>";
+
+        output +=
+            "<td>" +
+            Number(part.stock_quantity) +
+            " <span class='low'>Low</span>" +
+            "</td>";
+
+        output +=
+            "<td>" + formatMoney(part.unit_price) + "</td>";
+
+        output += "</tr>";
+
+    });
+
+    table.innerHTML = output;
+
+}
+
+
+// Calculate and display maintenance costs
+function calculateMaintenanceCost(data) {
+
+    document.getElementById("laborCost").textContent =
+        formatMoney(data.laborCost);
+
+    document.getElementById("partsCost").textContent =
+        formatMoney(data.partsCost);
+
+    document.getElementById("reportTotal").textContent =
+        formatMoney(data.totalCost);
+
+    document.getElementById("totalCost").textContent =
+        formatMoney(data.totalCost);
+
+}
+
+
+// Update all dashboard information
+function updateDashboard(data) {
+
+    document.getElementById("buses").textContent =
+        data.busCount;
+
+    document.getElementById("requests").textContent =
+        data.requestCount;
+
+    document.getElementById("lowStock").textContent =
+        data.lowStockCount;
+
+    showOpenRequests(data.requests);
+
+    showLowStockParts(data.parts);
+
+    showServiceAlerts(data.serviceBuses);
+
+    calculateMaintenanceCost(data);
+
+}
+
+
+// Load data from MySQL through PHP
+async function loadDashboard() {
+
+    try {
+
+        const response = await fetch(
+            "../../CONTROLLER/DashboardDataController.php",
+            {
+                method: "GET",
+                cache: "no-store"
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.message || "Dashboard data could not be loaded."
+            );
+
+        }
+
+        updateDashboard(data);
+
+        console.log("Dashboard data loaded from MySQL.");
+
+        console.log("Dashboard information:", data);
+
+    }
+
+    catch (error) {
+
+        console.error("Dashboard Error:", error);
+
+        document.getElementById("serviceAlert").textContent =
+            "Unable to load dashboard data.";
+
+        document.getElementById("openRequests").textContent =
+            "Unable to load requests.";
+
+    }
+
+}
+
+
+// Run dashboard after page loads
+document.addEventListener("DOMContentLoaded", function() {
+
+    loadDashboard();
+
+});
+

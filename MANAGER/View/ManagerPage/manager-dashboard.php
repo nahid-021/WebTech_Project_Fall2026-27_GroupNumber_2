@@ -1,18 +1,25 @@
+
 <?php
 
 session_start();
 
-if (!isset($_SESSION["user_id"]) ||
-    ($_SESSION["userRole"] ?? "") != "Manager")
-{
-
-   header("Location: manager-login.php");
-
+// Check Manager login
+if (
+    !isset($_SESSION["user_id"]) ||
+    ($_SESSION["userRole"] ?? "") !== "Manager"
+) {
+    header("Location: manager-login.php");
     exit();
-
 }
 
+$managerName = htmlspecialchars(
+    $_SESSION["fullName"] ?? "Manager",
+    ENT_QUOTES,
+    "UTF-8"
+);
+
 ?>
+
 <!DOCTYPE html>
 <html lang="en-US">
 
@@ -27,38 +34,47 @@ if (!isset($_SESSION["user_id"]) ||
 
 <body>
 
-    
-
     <div class="topnav">
 
         <a href="" class="logo">BusSheba</a>
 
         <div class="nav-links">
+
             <a href="" class="active">Dashboard</a>
+
             <a href="manager-spare-parts.php">
-    View all parts →
-</a>
-            <a href="manager-maintenance-requests.html">Requests</a>
-            <a href="manager-service-history.html">Services</a>
+                View all parts →
+            </a>
+
+            <a href="manager-maintenance-requests.php">
+                Requests
+            </a>
+
+            <a href="manager-service-history.php">
+                Services
+            </a>
+
         </div>
 
         <div class="right-nav">
 
-            <form action="../../Controller/LogoutController.php"
-      method="POST">
+            <form action="../../CONTROLLER/LogoutController.php"
+                  method="POST">
 
-    <button
-    type="button"
-    class="signout"
-    onclick="window.location.href='../../CONTROLLER/LogoutController.php'">
-    Sign out
-</button>
+                <button type="submit" class="signout">
+                    Sign out
+                </button>
 
-</form>
+            </form>
 
             <div class="manager-profile">
+
                 <span class="profile-icon">M</span>
-                <span class="manager-name">Manager</span>
+
+                <span class="manager-name">
+                    <?php echo $managerName; ?>
+                </span>
+
             </div>
 
         </div>
@@ -66,16 +82,12 @@ if (!isset($_SESSION["user_id"]) ||
     </div>
 
 
-    
-
     <div class="dashboard">
 
         <div class="welcome">
-            Welcome back, manager!
+            Welcome back, <?php echo $managerName; ?>!
         </div>
 
-
-        
 
         <div class="stats">
 
@@ -102,8 +114,6 @@ if (!isset($_SESSION["user_id"]) ||
         </div>
 
 
-        
-
         <div class="panel">
 
             <h3>Service-Due Alert</h3>
@@ -115,8 +125,6 @@ if (!isset($_SESSION["user_id"]) ||
         </div>
 
 
-        
-
         <div class="panel">
 
             <h3>My Open Maintenance Requests</h3>
@@ -127,8 +135,6 @@ if (!isset($_SESSION["user_id"]) ||
 
         </div>
 
-
-        
 
         <div class="panel">
 
@@ -144,22 +150,20 @@ if (!isset($_SESSION["user_id"]) ||
                     </tr>
                 </thead>
 
-                <tbody id="partsTable">
-
-                </tbody>
+                <tbody id="partsTable"></tbody>
 
             </table>
 
             <p class="view-link">
-    <a href="manager-spare-parts.php">
-        View all parts →
-    </a>
-</p>
+
+                <a href="manager-spare-parts.php">
+                    View all parts →
+                </a>
+
+            </p>
 
         </div>
 
-
-        
 
         <div class="panel">
 
@@ -191,8 +195,6 @@ if (!isset($_SESSION["user_id"]) ||
     </div>
 
 
-
-
     <div class="footer">
 
         <h3>BusSheba</h3>
@@ -216,7 +218,7 @@ if (!isset($_SESSION["user_id"]) ||
     </div>
 
 
-    <script src="../JavaScript/Manager-Dashboard.js"></script>
+    <script src="../Managers/manager-dashboard.js"></script>
 
 </body>
 </html>

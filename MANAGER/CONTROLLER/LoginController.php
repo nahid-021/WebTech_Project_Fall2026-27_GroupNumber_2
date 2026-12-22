@@ -1,59 +1,60 @@
 
 
+
+
 <?php
 
 session_start();
 
-// Database connection
 require_once __DIR__ . "/../MODEL/database.php";
 
 
-// Function to handle login errors
+// Login error handler
 function loginError($message)
 {
     $_SESSION["loginError"] = $message;
 
-    header("Location: ../ManagerPage/manager-login.php");
+    header("Location: ../View/ManagerPage/manager-login.php");
     exit();
 }
 
 
 // Check form submission
-if ($_SERVER["REQUEST_METHOD"] == "POST")
-{
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 
-    // Receive form data
-    $email = trim($_POST["ManagerEmail"] ?? "");
-
-    $password = $_POST["ManagerPassword"] ?? "";
+    header("Location: ../View/ManagerPage/manager-login.php");
+    exit();
+}
 
 
-    // Empty field validation
-    if ($email == "" || $password == "")
-    {
-        loginError("Email and Password are required");
-    }
+// Receive form data
+$email = trim($_POST["ManagerEmail"] ?? "");
+
+$password = $_POST["ManagerPassword"] ?? "";
 
 
-    // Email validation
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL))
-    {
-        loginError("Invalid Email Address");
-    }
+// Empty field validation
+if ($email === "" || $password === "") {
+
+    loginError("Email and Password are required");
+}
 
 
-    // Search manager in database
+// Email validation
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+
+    loginError("Invalid Email Address");
+}
+
+
+try {
+
+    // Search manager in registration database
     $stmt = $conn->prepare(
         "SELECT id, fullName, email, password, userRole
-         FROM users
+         FROM managers
          WHERE email = ? AND userRole = 'Manager'"
     );
-
-    if (!$stmt)
-    {
-        loginError("Database query failed");
-    }
-
 
     $stmt->bind_param("s", $email);
 
@@ -63,21 +64,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
 
 
     // Check whether manager exists
-    if ($result->num_rows == 1)
-    {
+    if ($result->num_rows === 1) {
 
         $user = $result->fetch_assoc();
 
 
         // Verify password
-        if (password_verify($password, $user["password"]))
-        {
+        if (password_verify($password, $user["password"])) {
 
             // Regenerate session ID
             session_regenerate_id(true);
 
 
-            // Store user information in session
+            // Store manager information in session
             $_SESSION["user_id"] = $user["id"];
 
             $_SESSION["fullName"] = $user["fullName"];
@@ -88,8 +87,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
 
 
             // Remember Me functionality
-            if (isset($_POST["RememberMe"]))
-            {
+            if (isset($_POST["RememberMe"])) {
 
                 setcookie(
                     "remember_user",
@@ -101,9 +99,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
                     true
                 );
 
-            }
-            else
-            {
+            } else {
 
                 setcookie(
                     "remember_user",
@@ -115,30 +111,30 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
             }
 
 
-            // Close database statement
+            // Close statement
             $stmt->close();
 
 
             // Redirect to Manager Dashboard
-           header("Location: ../View/ManagerPage/manager-dashboard.php");
-exit();
+            header("Location: ../View/ManagerPage/manager-dashboard.php");
+            exit();
 
         }
 
     }
 
 
-    // Invalid credentials
     $stmt->close();
 
     loginError("Invalid Email or Password");
 
-}
-else
-{
-    header("Location: ../ManagerPage/manager-login.php");
-    exit();
+
+} catch (mysqli_sql_exception $e) {
+
+    loginError("Database error. Login failed.");
+
 }
 
 ?>
+
 
