@@ -227,6 +227,7 @@ public function deleteUser($passenger_id)
     return $success;
 }
 
+
 public function searchBuses($From, $To, $Date)
 {
     $sql = "SELECT
@@ -236,6 +237,12 @@ public function searchBuses($From, $To, $Date)
                 fares.last_updated,
                 buses.service_type,
                 trips.depart_time,
+                buses.seats - COALESCE(
+                    (SELECT SUM(bookings.seats)
+                     FROM bookings
+                     WHERE bookings.bus_no = buses.bus_no
+                     AND bookings.journey_date = fares.last_updated), 0
+                ) AS available_seats,
                 CASE
                     WHEN buses.service_type = 'AC' THEN fares.ac_fare
                     ELSE fares.non_ac_fare
@@ -271,44 +278,6 @@ public function searchBuses($From, $To, $Date)
 }
 
 
-public function getAllBuses()
-{
-    $sql = "SELECT
-                buses.bus_no,
-                fares.route,
-                fares.destination,
-                fares.last_updated,
-                buses.service_type,
-                trips.depart_time,
-                CASE
-                    WHEN buses.service_type = 'AC' THEN fares.ac_fare
-                    ELSE fares.non_ac_fare
-                END AS ticket_price
-            FROM buses
-            INNER JOIN trips
-                ON buses.bus_no = trips.bus_no
-            INNER JOIN fares
-                ON trips.direction = CONCAT(fares.route, ' to ', fares.destination)
-            
-                AND trips.status IN ('On Time', 'Delayed')";
-
-    $result = $this->conn->query($sql);
-
-    $Buses = [];
-
-    if($result)
-    {
-        while($row = $result->fetch_assoc())
-        {
-            $Buses[] = $row;
-        }
-
-        $result->free();
-    }
-
-    return $Buses;
-}
-
 
 
 public function getBusDetails($BusNo, $Date)
@@ -319,7 +288,13 @@ public function getBusDetails($BusNo, $Date)
                 CASE
                     WHEN buses.service_type = 'AC' THEN fares.ac_fare
                     ELSE fares.non_ac_fare
-                END AS ticket_price
+                END AS ticket_price,
+                buses.seats - COALESCE(
+                    (SELECT SUM(bookings.seats)
+                     FROM bookings
+                     WHERE bookings.bus_no = buses.bus_no
+                     AND bookings.journey_date = fares.last_updated), 0
+                ) AS available_seats
             FROM buses
             INNER JOIN trips
                 ON buses.bus_no = trips.bus_no
@@ -343,6 +318,51 @@ public function getBusDetails($BusNo, $Date)
 
     return $Bus;
 }
+
+
+public function getAllBuses()
+{
+    $sql = "SELECT
+                buses.bus_no,
+                fares.route,
+                fares.destination,
+                fares.last_updated,
+                buses.service_type,
+                trips.depart_time,
+                buses.seats - COALESCE(
+                    (SELECT SUM(bookings.seats)
+                     FROM bookings
+                     WHERE bookings.bus_no = buses.bus_no
+                     AND bookings.journey_date = fares.last_updated), 0
+                ) AS available_seats,
+                CASE
+                    WHEN buses.service_type = 'AC' THEN fares.ac_fare
+                    ELSE fares.non_ac_fare
+                END AS ticket_price
+            FROM buses
+            INNER JOIN trips
+                ON buses.bus_no = trips.bus_no
+            INNER JOIN fares
+                ON trips.direction = CONCAT(fares.route, ' to ', fares.destination)
+                AND trips.status IN ('On Time', 'Delayed')";
+
+    $result = $this->conn->query($sql);
+
+    $Buses = [];
+
+    if($result)
+    {
+        while($row = $result->fetch_assoc())
+        {
+            $Buses[] = $row;
+        }
+
+        $result->free();
+    }
+
+    return $Buses;
+}
+
 
 
 

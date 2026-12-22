@@ -1,4 +1,3 @@
-
 <?php
 
 session_start();
@@ -26,7 +25,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST")
 
         $Bus = $db->getBusDetails($BusNo, $Date);
 
-        if($Bus)
+        if($Bus && $Seats <= (int)$Bus["available_seats"])
         {
             $TicketPrice = $Bus["ticket_price"];
             $TotalPrice = $TicketPrice * $Seats;
@@ -41,7 +40,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST")
         }
     }
 
-    $Message = "Booking could not be completed.";
+    $Message = "Booking could not be completed. Not enough seats available.";
 }
 else if(isset($_GET["bus_no"]) && isset($_GET["date"]))
 {

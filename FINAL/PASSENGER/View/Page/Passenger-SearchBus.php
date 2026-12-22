@@ -93,6 +93,11 @@ require_once __DIR__ . "/../../Controller/SearchBusController.php";
                                 </p>
 
                                 <p>
+    Seats Available:
+    <?php echo htmlspecialchars($Bus["available_seats"]); ?>
+</p>
+
+                                <p>
                                     Ticket Price:
                                     <?php echo htmlspecialchars($Bus["ticket_price"]); ?> Taka
                                 </p>
