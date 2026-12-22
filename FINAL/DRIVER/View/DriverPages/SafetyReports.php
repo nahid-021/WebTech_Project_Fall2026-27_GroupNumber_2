@@ -19,7 +19,7 @@ require_once __DIR__ ."/../../Controller/SafetyReportsController.php";
     <body>
         <div class="topnav">
           <div class = "BUSNames">
-            <img src="../../Asset/logo.png" class="logo">
+            <img src="../Asset/logo.png" class="logo">
             BusSheba
             </div>
             <a href="dashboard.php" >Dashboard</a>

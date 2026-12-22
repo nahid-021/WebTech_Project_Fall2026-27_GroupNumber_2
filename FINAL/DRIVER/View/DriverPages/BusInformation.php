@@ -21,7 +21,7 @@ require_once __DIR__ . "/../../Controller/BusInformationController.php";
 
         <div class="BUSNames">
 
-            <img src="../../Asset/logo.png" class="logo">
+            <img src="../Asset/logo.png" class="logo">
 
             BusSheba
 

@@ -17,7 +17,7 @@ require_once __DIR__ . "/../../Controller/RegisterController.php";
     <div class="login-container">
 
         <div class="login-image">
-            <img src="../../Asset/loginImage.jpeg" class="background-image">
+            <img src="../Asset/loginImage.jpeg" class="background-image">
         </div>
 
         <div class="login">

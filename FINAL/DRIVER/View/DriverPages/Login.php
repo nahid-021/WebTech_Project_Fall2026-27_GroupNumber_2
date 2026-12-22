@@ -16,7 +16,7 @@ require_once __DIR__ . "/../../Controller/DriverLoginController.php";
     <div class="login-container">
 
         <div class="login-image">
-            <img src="../../Asset/loginImage.jpeg" class="background-image">
+            <img src="../Asset/loginImage.jpeg" class="background-image">
         </div>
 
         <div class="login">

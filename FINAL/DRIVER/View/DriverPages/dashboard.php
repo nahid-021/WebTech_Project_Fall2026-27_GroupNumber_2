@@ -17,7 +17,7 @@ require_once __DIR__ . "/../../Controller/DashboardController.php";
         <div class="topnav">
 
             <div class="BUSNames">
-                <img src="../../Asset/logo.png" class="logo" alt="BusSheba Logo">
+                <img src="../Asset/logo.png" class="logo" alt="BusSheba Logo">
                 BusSheba
             </div>
 
