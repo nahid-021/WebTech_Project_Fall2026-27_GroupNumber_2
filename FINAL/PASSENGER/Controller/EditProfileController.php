@@ -1,3 +1,4 @@
+
 <?php
 
 require_once __DIR__ . "/../Model/db.php";
@@ -147,6 +148,33 @@ $NameError = $GenderError = $AgeError = $EmailError = "";
 $UsernameError = $PasswordError = $ConfirmPasswordError = "";
 
 $Message = "";
+
+
+// Check Username Using AJAX
+
+if(isset($_POST["checkUsernameForUpdate"]))
+{
+    $CheckUsername = trim($_POST["username"] ?? "");
+
+    if($CheckUsername == "")
+    {
+        echo "";
+    }
+    else if(validateUserName($CheckUsername) != "")
+    {
+        echo "*Invalid Username";
+    }
+    else if($db->userExistForUpdate($CheckUsername, $Email, $PassengerID))
+    {
+        echo "Username already taken";
+    }
+    else
+    {
+        echo "Username available";
+    }
+
+    exit();
+}
 
 
 // Check Form Submission

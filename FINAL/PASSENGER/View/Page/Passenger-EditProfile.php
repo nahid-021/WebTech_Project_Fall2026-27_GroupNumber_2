@@ -1,3 +1,4 @@
+
 <?php
 require_once __DIR__ . "/../../Controller/EditProfileController.php";
 ?>
@@ -8,6 +9,7 @@ require_once __DIR__ . "/../../Controller/EditProfileController.php";
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="../Design/Passenger-EditProfile.css">
+    <script src="../JS/Passenger-EditProfile.js"></script>
     <title>Edit Profile</title>
 </head>
 
@@ -83,9 +85,12 @@ require_once __DIR__ . "/../../Controller/EditProfileController.php";
                     <td><label for="Username">Username:</label></td>
                     <td>
                         <input type="text" id="Username" name="Username"
-                            value="<?php echo htmlspecialchars($Username); ?>">
+                            value="<?php echo htmlspecialchars($Username); ?>"
+                            onkeyup="CheckUsername()">
 
                         <span class="error"><?php echo $UsernameError; ?></span>
+
+                        <p id="userresponse"></p>
                     </td>
                 </tr>
 
@@ -120,6 +125,7 @@ require_once __DIR__ . "/../../Controller/EditProfileController.php";
             </p>
 
         </form>
+
 
         <form method="post" action="../../Controller/DeleteProfileController.php">
 
