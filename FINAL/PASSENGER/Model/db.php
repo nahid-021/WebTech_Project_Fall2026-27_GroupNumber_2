@@ -29,9 +29,10 @@ class Database
         }
     }
 
+
     public function userExist($username, $email)
     {
-        $sql = "SELECT passenger_id FROM users WHERE username = ? OR email = ?";
+        $sql = "SELECT passenger_id FROM passengers WHERE username = ? OR email = ?";
 
         $stmt = $this->conn->prepare($sql);
 
@@ -48,11 +49,12 @@ class Database
         return $exist;
     }
 
+
     public function createUser($name, $gender, $age, $email, $username, $password)
     {
         $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
-        $sql = "INSERT INTO users (name, gender, age, email, username, password)
+        $sql = "INSERT INTO passengers (name, gender, age, email, username, password)
                 VALUES (?, ?, ?, ?, ?, ?)";
 
         $stmt = $this->conn->prepare($sql);
@@ -66,9 +68,10 @@ class Database
         return $success;
     }
 
+
     public function loginUser($username, $password)
     {
-        $sql = "SELECT passenger_id, name, username, password FROM users WHERE username = ?";
+        $sql = "SELECT passenger_id, name, username, password FROM passengers WHERE username = ?";
 
         $stmt = $this->conn->prepare($sql);
 
@@ -99,6 +102,7 @@ class Database
         return $user;
     }
 
+
     public function createReview($passenger_id, $operator, $rating, $comment)
     {
         $sql = "INSERT INTO reviews (passenger_id, operator, rating, comment)
@@ -116,332 +120,326 @@ class Database
     }
 
 
-public function getReviews()
-{
-    $sql = "SELECT passenger_id, operator, rating, comment FROM reviews ORDER BY passenger_id DESC";
-
-    $result = $this->conn->query($sql);
-
-    $Ratings = [];
-
-    if($result)
+    public function getReviews()
     {
-        while($row = $result->fetch_assoc())
+        $sql = "SELECT passenger_id, operator, rating, comment FROM reviews ORDER BY passenger_id DESC";
+
+        $result = $this->conn->query($sql);
+
+        $Ratings = [];
+
+        if($result)
         {
-            $Ratings[] = $row;
+            while($row = $result->fetch_assoc())
+            {
+                $Ratings[] = $row;
+            }
+
+            $result->free();
         }
 
-        $result->free();
+        return $Ratings;
     }
 
-    return $Ratings;
-}
 
-public function getUserById($passenger_id)
-{
-    $sql = "SELECT passenger_id, name, gender, age, email, username
-            FROM users WHERE passenger_id = ?";
-
-    $stmt = $this->conn->prepare($sql);
-
-    $stmt->bind_param("i", $passenger_id);
-
-    $stmt->execute();
-
-    $result = $stmt->get_result();
-
-    $user = $result->fetch_assoc();
-
-    $stmt->close();
-
-    return $user;
-}
-
-
-public function userExistForUpdate($username, $email, $passenger_id)
-{
-    $sql = "SELECT passenger_id FROM users
-            WHERE (username = ? OR email = ?) AND passenger_id != ?";
-
-    $stmt = $this->conn->prepare($sql);
-
-    $stmt->bind_param("ssi", $username, $email, $passenger_id);
-
-    $stmt->execute();
-
-    $stmt->store_result();
-
-    $exist = $stmt->num_rows() > 0;
-
-    $stmt->close();
-
-    return $exist;
-}
-
-
-public function updateUser($passenger_id, $name, $gender, $age, $email, $username, $password)
-{
-    if($password != "")
+    public function getUserById($passenger_id)
     {
-        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-
-        $sql = "UPDATE users
-                SET name = ?, gender = ?, age = ?, email = ?, username = ?, password = ?
-                WHERE passenger_id = ?";
+        $sql = "SELECT passenger_id, name, gender, age, email, username
+                FROM passengers WHERE passenger_id = ?";
 
         $stmt = $this->conn->prepare($sql);
 
-        $stmt->bind_param("ssisssi", $name, $gender, $age, $email, $username, $hashedPassword, $passenger_id);
+        $stmt->bind_param("i", $passenger_id);
+
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+
+        $user = $result->fetch_assoc();
+
+        $stmt->close();
+
+        return $user;
     }
-    else
+
+
+    public function userExistForUpdate($username, $email, $passenger_id)
     {
-        $sql = "UPDATE users
-                SET name = ?, gender = ?, age = ?, email = ?, username = ?
-                WHERE passenger_id = ?";
+        $sql = "SELECT passenger_id FROM passengers
+                WHERE (username = ? OR email = ?) AND passenger_id != ?";
 
         $stmt = $this->conn->prepare($sql);
 
-        $stmt->bind_param("ssissi", $name, $gender, $age, $email, $username, $passenger_id);
+        $stmt->bind_param("ssi", $username, $email, $passenger_id);
+
+        $stmt->execute();
+
+        $stmt->store_result();
+
+        $exist = $stmt->num_rows() > 0;
+
+        $stmt->close();
+
+        return $exist;
     }
 
-    $success = $stmt->execute();
 
-    $stmt->close();
-
-    return $success;
-}
-
-
-public function deleteUser($passenger_id)
-{
-    $sql = "DELETE FROM users WHERE passenger_id = ?";
-
-    $stmt = $this->conn->prepare($sql);
-
-    $stmt->bind_param("i", $passenger_id);
-
-    $success = $stmt->execute();
-
-    $stmt->close();
-
-    return $success;
-}
-
-
-public function searchBuses($From, $To, $Date)
-{
-    $sql = "SELECT
-                buses.bus_no,
-                fares.route,
-                fares.destination,
-                fares.last_updated,
-                buses.service_type,
-                trips.depart_time,
-                buses.seats - COALESCE(
-                    (SELECT SUM(bookings.seats)
-                     FROM bookings
-                     WHERE bookings.bus_no = buses.bus_no
-                     AND bookings.journey_date = fares.last_updated), 0
-                ) AS available_seats,
-                CASE
-                    WHEN buses.service_type = 'AC' THEN fares.ac_fare
-                    ELSE fares.non_ac_fare
-                END AS ticket_price
-            FROM buses
-            INNER JOIN trips
-                ON buses.bus_no = trips.bus_no
-            INNER JOIN fares
-                ON trips.direction = CONCAT(fares.route, ' to ', fares.destination)
-            WHERE fares.route = ?
-                AND fares.destination = ?
-                AND fares.last_updated = ?
-                AND trips.status IN ('On Time', 'Delayed')";
-
-    $stmt = $this->conn->prepare($sql);
-
-    $stmt->bind_param("sss", $From, $To, $Date);
-
-    $stmt->execute();
-
-    $result = $stmt->get_result();
-
-    $Buses = [];
-
-    while($row = $result->fetch_assoc())
+    public function updateUser($passenger_id, $name, $gender, $age, $email, $username, $password)
     {
-        $Buses[] = $row;
+        if($password != "")
+        {
+            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+            $sql = "UPDATE passengers
+                    SET name = ?, gender = ?, age = ?, email = ?, username = ?, password = ?
+                    WHERE passenger_id = ?";
+
+            $stmt = $this->conn->prepare($sql);
+
+            $stmt->bind_param("ssisssi", $name, $gender, $age, $email, $username, $hashedPassword, $passenger_id);
+        }
+        else
+        {
+            $sql = "UPDATE passengers
+                    SET name = ?, gender = ?, age = ?, email = ?, username = ?
+                    WHERE passenger_id = ?";
+
+            $stmt = $this->conn->prepare($sql);
+
+            $stmt->bind_param("ssissi", $name, $gender, $age, $email, $username, $passenger_id);
+        }
+
+        $success = $stmt->execute();
+
+        $stmt->close();
+
+        return $success;
     }
 
-    $stmt->close();
 
-    return $Buses;
-}
-
-
-
-
-public function getBusDetails($BusNo, $Date)
-{
-    $sql = "SELECT
-                buses.bus_no,
-                fares.last_updated,
-                CASE
-                    WHEN buses.service_type = 'AC' THEN fares.ac_fare
-                    ELSE fares.non_ac_fare
-                END AS ticket_price,
-                buses.seats - COALESCE(
-                    (SELECT SUM(bookings.seats)
-                     FROM bookings
-                     WHERE bookings.bus_no = buses.bus_no
-                     AND bookings.journey_date = fares.last_updated), 0
-                ) AS available_seats
-            FROM buses
-            INNER JOIN trips
-                ON buses.bus_no = trips.bus_no
-            INNER JOIN fares
-                ON trips.direction = CONCAT(fares.route, ' to ', fares.destination)
-            WHERE buses.bus_no = ?
-                AND fares.last_updated = ?
-                AND trips.status IN ('On Time', 'Delayed')";
-
-    $stmt = $this->conn->prepare($sql);
-
-    $stmt->bind_param("ss", $BusNo, $Date);
-
-    $stmt->execute();
-
-    $result = $stmt->get_result();
-
-    $Bus = $result->fetch_assoc();
-
-    $stmt->close();
-
-    return $Bus;
-}
-
-public function getAvailableSeats($BusNo, $Date)
-{
-    $sql = "SELECT
-                buses.seats - COALESCE(
-                    (SELECT SUM(bookings.seats)
-                     FROM bookings
-                     WHERE bookings.bus_no = buses.bus_no
-                     AND bookings.journey_date = fares.last_updated), 0
-                ) AS available_seats
-            FROM buses
-            INNER JOIN trips
-                ON buses.bus_no = trips.bus_no
-            INNER JOIN fares
-                ON trips.direction = CONCAT(fares.route, ' to ', fares.destination)
-            WHERE buses.bus_no = ?
-                AND fares.last_updated = ?
-                AND trips.status IN ('On Time', 'Delayed')";
-
-    $stmt = $this->conn->prepare($sql);
-
-    $stmt->bind_param("ss", $BusNo, $Date);
-
-    $stmt->execute();
-
-    $result = $stmt->get_result();
-
-    $Bus = $result->fetch_assoc();
-
-    $stmt->close();
-
-    return $Bus;
-}
-
-
-public function getAllBuses()
-{
-    $sql = "SELECT
-                buses.bus_no,
-                fares.route,
-                fares.destination,
-                fares.last_updated,
-                buses.service_type,
-                trips.depart_time,
-                buses.seats - COALESCE(
-                    (SELECT SUM(bookings.seats)
-                     FROM bookings
-                     WHERE bookings.bus_no = buses.bus_no
-                     AND bookings.journey_date = fares.last_updated), 0
-                ) AS available_seats,
-                CASE
-                    WHEN buses.service_type = 'AC' THEN fares.ac_fare
-                    ELSE fares.non_ac_fare
-                END AS ticket_price
-            FROM buses
-            INNER JOIN trips
-                ON buses.bus_no = trips.bus_no
-            INNER JOIN fares
-                ON trips.direction = CONCAT(fares.route, ' to ', fares.destination)
-                AND trips.status IN ('On Time', 'Delayed')";
-
-    $result = $this->conn->query($sql);
-
-    $Buses = [];
-
-    if($result)
+    public function deleteUser($passenger_id)
     {
+        $sql = "DELETE FROM passengers WHERE passenger_id = ?";
+
+        $stmt = $this->conn->prepare($sql);
+
+        $stmt->bind_param("i", $passenger_id);
+
+        $success = $stmt->execute();
+
+        $stmt->close();
+
+        return $success;
+    }
+
+
+    public function searchBuses($From, $To, $Date)
+    {
+        $sql = "SELECT
+                    buses.bus_no,
+                    fares.route,
+                    fares.destination,
+                    fares.last_updated,
+                    buses.service_type,
+                    trips.depart_time,
+                    buses.seats - COALESCE(
+                        (SELECT SUM(bookings.seats)
+                         FROM bookings
+                         WHERE bookings.bus_no = buses.bus_no
+                         AND bookings.journey_date = fares.last_updated), 0
+                    ) AS available_seats,
+                    CASE
+                        WHEN buses.service_type = 'AC' THEN fares.ac_fare
+                        ELSE fares.non_ac_fare
+                    END AS ticket_price
+                FROM buses
+                INNER JOIN trips
+                    ON buses.bus_no = trips.bus_no
+                INNER JOIN fares
+                    ON trips.direction = CONCAT(fares.route, ' to ', fares.destination)
+                WHERE fares.route = ?
+                    AND fares.destination = ?
+                    AND fares.last_updated = ?
+                    AND trips.status IN ('On Time', 'Delayed')";
+
+        $stmt = $this->conn->prepare($sql);
+
+        $stmt->bind_param("sss", $From, $To, $Date);
+
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+
+        $Buses = [];
+
         while($row = $result->fetch_assoc())
         {
             $Buses[] = $row;
         }
 
-        $result->free();
+        $stmt->close();
+
+        return $Buses;
     }
 
-    return $Buses;
-}
 
-
-
-
-public function createBooking($passenger_name, $bus_no, $journey_date, $seats, $total_price)
-{
-    $sql = "INSERT INTO bookings (passenger_name, bus_no, journey_date, seats, total_price)
-            VALUES (?, ?, ?, ?, ?)";
-
-    $stmt = $this->conn->prepare($sql);
-
-    $stmt->bind_param("sssid", $passenger_name, $bus_no, $journey_date, $seats, $total_price);
-
-    $success = $stmt->execute();
-
-    $stmt->close();
-
-    return $success;
-}
-
-
-
-public function getBookings()
-{
-    $sql = "SELECT passenger_name, bus_no, journey_date, seats, total_price
-            FROM bookings
-            ORDER BY journey_date DESC";
-
-    $result = $this->conn->query($sql);
-
-    $Bookings = [];
-
-    if($result)
+    public function getBusDetails($BusNo, $Date)
     {
-        while($row = $result->fetch_assoc())
+        $sql = "SELECT
+                    buses.bus_no,
+                    fares.last_updated,
+                    CASE
+                        WHEN buses.service_type = 'AC' THEN fares.ac_fare
+                        ELSE fares.non_ac_fare
+                    END AS ticket_price,
+                    buses.seats - COALESCE(
+                        (SELECT SUM(bookings.seats)
+                         FROM bookings
+                         WHERE bookings.bus_no = buses.bus_no
+                         AND bookings.journey_date = fares.last_updated), 0
+                    ) AS available_seats
+                FROM buses
+                INNER JOIN trips
+                    ON buses.bus_no = trips.bus_no
+                INNER JOIN fares
+                    ON trips.direction = CONCAT(fares.route, ' to ', fares.destination)
+                WHERE buses.bus_no = ?
+                    AND fares.last_updated = ?
+                    AND trips.status IN ('On Time', 'Delayed')";
+
+        $stmt = $this->conn->prepare($sql);
+
+        $stmt->bind_param("ss", $BusNo, $Date);
+
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+
+        $Bus = $result->fetch_assoc();
+
+        $stmt->close();
+
+        return $Bus;
+    }
+
+
+    public function getAvailableSeats($BusNo, $Date)
+    {
+        $sql = "SELECT
+                    buses.seats - COALESCE(
+                        (SELECT SUM(bookings.seats)
+                         FROM bookings
+                         WHERE bookings.bus_no = buses.bus_no
+                         AND bookings.journey_date = fares.last_updated), 0
+                    ) AS available_seats
+                FROM buses
+                INNER JOIN trips
+                    ON buses.bus_no = trips.bus_no
+                INNER JOIN fares
+                    ON trips.direction = CONCAT(fares.route, ' to ', fares.destination)
+                WHERE buses.bus_no = ?
+                    AND fares.last_updated = ?
+                    AND trips.status IN ('On Time', 'Delayed')";
+
+        $stmt = $this->conn->prepare($sql);
+
+        $stmt->bind_param("ss", $BusNo, $Date);
+
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+
+        $Bus = $result->fetch_assoc();
+
+        $stmt->close();
+
+        return $Bus;
+    }
+
+
+    public function getAllBuses()
+    {
+        $sql = "SELECT
+                    buses.bus_no,
+                    fares.route,
+                    fares.destination,
+                    fares.last_updated,
+                    buses.service_type,
+                    trips.depart_time,
+                    buses.seats - COALESCE(
+                        (SELECT SUM(bookings.seats)
+                         FROM bookings
+                         WHERE bookings.bus_no = buses.bus_no
+                         AND bookings.journey_date = fares.last_updated), 0
+                    ) AS available_seats,
+                    CASE
+                        WHEN buses.service_type = 'AC' THEN fares.ac_fare
+                        ELSE fares.non_ac_fare
+                    END AS ticket_price
+                FROM buses
+                INNER JOIN trips
+                    ON buses.bus_no = trips.bus_no
+                INNER JOIN fares
+                    ON trips.direction = CONCAT(fares.route, ' to ', fares.destination)
+                    AND trips.status IN ('On Time', 'Delayed')";
+
+        $result = $this->conn->query($sql);
+
+        $Buses = [];
+
+        if($result)
         {
-            $Bookings[] = $row;
+            while($row = $result->fetch_assoc())
+            {
+                $Buses[] = $row;
+            }
+
+            $result->free();
         }
 
-        $result->free();
+        return $Buses;
     }
 
-    return $Bookings;
-}
+
+    public function createBooking($passenger_name, $bus_no, $journey_date, $seats, $total_price)
+    {
+        $sql = "INSERT INTO bookings (passenger_name, bus_no, journey_date, seats, total_price)
+                VALUES (?, ?, ?, ?, ?)";
+
+        $stmt = $this->conn->prepare($sql);
+
+        $stmt->bind_param("sssid", $passenger_name, $bus_no, $journey_date, $seats, $total_price);
+
+        $success = $stmt->execute();
+
+        $stmt->close();
+
+        return $success;
+    }
 
 
+    public function getBookings()
+    {
+        $sql = "SELECT passenger_name, bus_no, journey_date, seats, total_price
+                FROM bookings
+                ORDER BY journey_date DESC";
 
+        $result = $this->conn->query($sql);
+
+        $Bookings = [];
+
+        if($result)
+        {
+            while($row = $result->fetch_assoc())
+            {
+                $Bookings[] = $row;
+            }
+
+            $result->free();
+        }
+
+        return $Bookings;
+    }
 
 }
 
