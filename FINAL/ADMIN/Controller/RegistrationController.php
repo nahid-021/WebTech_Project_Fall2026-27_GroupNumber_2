@@ -20,9 +20,9 @@ function validateEmail(string $Email): string
     {
         return "* Please enter your email";
     }
-    if(!filter_var($Email, FILTER_VALIDATE_EMAIL) || strlen($Email) > 100)
+    if(!filter_var($Email, FILTER_VALIDATE_EMAIL))
     {
-        return "* Please enter the email in the correct format";
+        return "* Please enter a valid email";
     }
     return "";
 }
@@ -51,10 +51,6 @@ function validateDOB(string $DOB): string
     {
         return "* Please enter a valid date of birth";
     }
-    if(strtotime($DOB) > strtotime("-18 years"))
-    {
-        return "* You must be at least 18 years old";
-    }
     return "";
 }
 
@@ -77,10 +73,6 @@ function validateAddress(string $Address): string
     {
         return "* Please enter your address";
     }
-    if(strlen($Address) > 255)
-    {
-        return "* Address must be at most 255 characters";
-    }
     return "";
 }
 
@@ -90,9 +82,9 @@ function validateEmployeeId(string $EmployeeId): string
     {
         return "* Please enter your employee ID";
     }
-    if(strlen($EmployeeId) < 5 || strlen($EmployeeId) > 30)
+    if(strlen($EmployeeId) < 5)
     {
-        return "* Employee ID must be between 5 and 30 characters";
+        return "* Employee ID must be at least 5 characters";
     }
     return "";
 }
@@ -104,10 +96,6 @@ function validateDesignation(string $Designation): string
     {
         return "* Please select your designation";
     }
-    if(!in_array($Designation, $allowed))
-    {
-        return "* Please select a valid designation";
-    }
     return "";
 }
 
@@ -117,9 +105,9 @@ function validateUserName(string $UserName): string
     {
         return "* Please enter a username";
     }
-    if(strlen($UserName) < 4 || strlen($UserName) > 50)
+    if(strlen($UserName) < 4)
     {
-        return "* Username must be between 4 and 50 characters";
+        return "* Username must be at least 4 characters";
     }
     return "";
 }
