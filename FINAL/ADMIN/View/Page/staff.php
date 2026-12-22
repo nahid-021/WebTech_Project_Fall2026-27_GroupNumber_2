@@ -36,10 +36,88 @@ require_once __DIR__ . "/../../Controller/StaffController.php";
                         <td class="card"> <h2> <?php echo $DriverCount; ?> </h2> Drivers </td>
                         <td class="card"> <h2> <?php echo $ConductorCount; ?> </h2> Conductors </td>
                         <td class="card"> <h2> <?php echo $AvailableCount; ?> </h2> Available Staff </td>
-                        <td class="card"> <h2> <?php echo $LeaveCount; ?> </h2> On Leave </td>
+                        <td class="card"> <h2> <?php echo count($NeedStaff); ?> </h2> Trips Requiring Staff </td>
                     </tr>
                 </table>
             </fieldset>
+
+            <fieldset>
+                <legend> Trips Requiring Staff </legend>
+                <table class="data">
+                    <tr>
+                        <th> Departure </th>
+                        <th> Route </th>
+                        <th> Bus </th>
+                        <th> Driver </th>
+                        <th> Conductor </th>
+                    </tr>
+                    <?php foreach($NeedStaff as $Item) { ?>
+                    <tr>
+                        <td> <?php echo date("h:i A", strtotime($Item["depart_time"])); ?> </td>
+                        <td> <?php echo htmlspecialchars($Item["direction"]); ?> </td>
+                        <td> <?php echo htmlspecialchars($Item["bus_no"]); ?> (<?php echo htmlspecialchars($Item["service_type"]); ?>) </td>
+                        <?php if($Item["driver"] == "") { ?>
+                        <td class="none"> Not Assigned </td>
+                        <?php } else { ?>
+                        <td> <?php echo htmlspecialchars($Item["driver"]); ?> </td>
+                        <?php } ?>
+                        <?php if($Item["conductor"] == "") { ?>
+                        <td class="none"> Not Assigned </td>
+                        <?php } else { ?>
+                        <td> <?php echo htmlspecialchars($Item["conductor"]); ?> </td>
+                        <?php } ?>
+                    </tr>
+                    <?php } ?>
+                </table>
+            </fieldset>
+
+            <form method="post" action="">
+                <fieldset>
+                    <legend> Assign Staff to a Trip </legend>
+                    <table>
+                        <tr>
+                            <td> <label for="Trip"> Trip </label> </td>
+                            <td> <select id="Trip" name="Trip">
+                                     <option value=""> Select Trip </option>
+                                     <?php foreach($NeedStaff as $Item) { ?>
+                                     <option value="<?php echo $Item["id"]; ?>" <?php if($Trip == $Item["id"]) echo "selected"; ?>> <?php echo date("h:i A", strtotime($Item["depart_time"])); ?> <?php echo htmlspecialchars($Item["direction"]); ?> (<?php echo htmlspecialchars($Item["bus_no"]); ?>) </option>
+                                     <?php } ?>
+                                 </select>
+                                 <p id="TripError"> <?php echo $TripError; ?> </p> </td>
+                        </tr>
+
+                        <tr>
+                            <td> <label for="Driver"> Driver </label> </td>
+                            <td> <select id="Driver" name="Driver">
+                                     <option value=""> Select Driver </option>
+                                     <?php foreach($StaffList as $Member) { ?>
+                                     <?php if($Member["position"] == "Driver" && $Member["status"] == "Available") { ?>
+                                     <option value="<?php echo $Member["id"]; ?>" <?php if($Driver == $Member["id"]) echo "selected"; ?>> <?php echo htmlspecialchars($Member["name"]); ?> (Available) </option>
+                                     <?php } ?>
+                                     <?php } ?>
+                                 </select>
+                                 <p id="DriverError"> <?php echo $DriverError; ?> </p> </td>
+                        </tr>
+
+                        <tr>
+                            <td> <label for="Conductor"> Conductor </label> </td>
+                            <td> <select id="Conductor" name="Conductor">
+                                     <option value=""> Select Conductor </option>
+                                     <?php foreach($StaffList as $Member) { ?>
+                                     <?php if($Member["position"] == "Conductor" && $Member["status"] == "Available") { ?>
+                                     <option value="<?php echo $Member["id"]; ?>" <?php if($Conductor == $Member["id"]) echo "selected"; ?>> <?php echo htmlspecialchars($Member["name"]); ?> (Available) </option>
+                                     <?php } ?>
+                                     <?php } ?>
+                                 </select>
+                                 <p id="ConductorError"> <?php echo $ConductorError; ?> </p> </td>
+                        </tr>
+                    </table>
+
+                    <br>
+                    <input type="submit" value="Assign Staff">
+                    <h3 class="ok" id="Result"> <?php echo htmlspecialchars($Message); ?> </h3>
+                </fieldset>
+            </form>
 
             <fieldset>
                 <legend> Job Applications </legend>
@@ -54,7 +132,7 @@ require_once __DIR__ . "/../../Controller/StaffController.php";
                         <th> Action </th>
                     </tr>
                     <?php foreach($Applications as $App) { ?>
-                    <tr>
+                    <tr id="AppRow<?php echo $App["id"]; ?>">
                         <td> <?php echo htmlspecialchars($App["applicant"]); ?> </td>
                         <td> <?php echo htmlspecialchars($App["position"]); ?> </td>
                         <td> <?php echo yearsText($App["experience_years"]); ?> </td>
@@ -68,7 +146,7 @@ require_once __DIR__ . "/../../Controller/StaffController.php";
                         </td>
                         <?php } else { ?>
                         <td class="<?php echo $App["status"] == "Approved" ? "ok" : "none"; ?>"> <?php echo htmlspecialchars($App["status"]); ?> </td>
-                        <td> Done </td>
+                        <td> <input type="button" class="reject" value="Delete" onclick="UpdateApplication(<?php echo $App["id"]; ?>, 'Delete')"> </td>
                         <?php } ?>
                     </tr>
                     <?php } ?>

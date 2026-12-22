@@ -1,5 +1,10 @@
 function UpdateApplication(id, action)
 {
+    if(action == "Delete" && !confirm("Delete this application permanently?"))
+    {
+        return;
+    }
+    let row = document.getElementById("AppRow" + id);
     let status = document.getElementById("AppStatus" + id);
     let cell = document.getElementById("AppAction" + id);
     let result = document.getElementById("AppResult");
@@ -11,6 +16,12 @@ function UpdateApplication(id, action)
             if(this.responseText.charAt(0) == "*")
             {
                 result.className = "none";
+                result.innerHTML = this.responseText;
+            }
+            else if(action == "Delete")
+            {
+                row.parentNode.removeChild(row);
+                result.className = "ok";
                 result.innerHTML = this.responseText;
             }
             else

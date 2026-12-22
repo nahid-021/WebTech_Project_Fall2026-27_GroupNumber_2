@@ -94,7 +94,7 @@ require_once __DIR__ . "/../../Controller/RegistrationController.php";
 
                     <tr>
                         <td> <label for="Password"> Password </label> </td>
-                        <td> <input type="password" id="Password" name="Password" placeholder="At least 6 characters">
+                        <td> <input type="password" id="Password" name="Password" placeholder="At least 4 characters">
                              <p> <?php echo $PasswordError; ?> </p> </td>
                     </tr>
 

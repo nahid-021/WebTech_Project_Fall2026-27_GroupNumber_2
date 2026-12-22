@@ -1,7 +1,7 @@
-function CheckUser()
+function CheckField(field, inputId, responseId)
 {
-    let username = document.getElementById("UserName").value;
-    let response = document.getElementById("userresponse");
+    let value = document.getElementById(inputId).value;
+    let response = document.getElementById(responseId);
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function()
     {
@@ -16,5 +16,5 @@ function CheckUser()
     };
     xhttp.open("POST", "../../Controller/RegistrationController.php", true);
     xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-    xhttp.send("checkUser=1&UserName=" + encodeURIComponent(username));
+    xhttp.send("checkField=" + encodeURIComponent(field) + "&Value=" + encodeURIComponent(value));
 }
