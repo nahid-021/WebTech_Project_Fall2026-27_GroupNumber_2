@@ -3,7 +3,7 @@
 
 require_once __DIR__ . "/../Model/db.php";
 
-// Initialize Variables
+
 $From = "";
 $To = "";
 $Date = "";
@@ -12,10 +12,10 @@ $SearchSubmitted = false;
 
 $db = new Database();
 
-// Load all buses by default
+
 $Buses = $db->getAllBuses();
 
-// Check Search Submission
+
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "GET" &&
    (isset($_GET["from"]) || isset($_GET["to"]) || isset($_GET["date"])))
 {
