@@ -53,7 +53,7 @@ require_once __DIR__ . "/../../Controller/FaresController.php";
                     </tr>
                     <?php foreach($Fares as $Item) { ?>
                     <tr>
-                        <td> <?php echo htmlspecialchars($Item["route"]); ?> </td>
+                        <td> <?php echo htmlspecialchars($Item["route"] . " - " . $Item["destination"]); ?> </td>
                         <td> <?php echo $Item["distance_km"]; ?> km </td>
                         <td> Tk <?php echo $Item["ac_fare"]; ?> </td>
                         <td> Tk <?php echo $Item["non_ac_fare"]; ?> </td>
@@ -73,7 +73,7 @@ require_once __DIR__ . "/../../Controller/FaresController.php";
                             <td> <select id="Route" name="Route" onchange="PreviewFare()">
                                      <option value=""> Select Route </option>
                                      <?php foreach($Fares as $Item) { ?>
-                                     <option value="<?php echo htmlspecialchars($Item["route"]); ?>" <?php if($Route == $Item["route"]) echo "selected"; ?>> <?php echo htmlspecialchars($Item["route"]); ?> </option>
+                                     <option value="<?php echo $Item["id"]; ?>" <?php if($Route == $Item["id"]) echo "selected"; ?>> <?php echo htmlspecialchars($Item["route"] . " - " . $Item["destination"]); ?> </option>
                                      <?php } ?>
                                  </select>
                                  <p id="RouteError"> <?php echo $RouteError; ?> </p> </td>
