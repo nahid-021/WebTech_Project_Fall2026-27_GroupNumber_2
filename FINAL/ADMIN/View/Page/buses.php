@@ -116,6 +116,31 @@ require_once __DIR__ . "/../../Controller/BusesController.php";
                 </fieldset>
             </form>
 
+            <fieldset>
+                <legend> Maintenance Requests </legend>
+                <table class="data">
+                    <tr>
+                        <th> Bus </th>
+                        <th> Issue </th>
+                        <th> Status </th>
+                        <th> Requested On </th>
+                    </tr>
+                    <?php foreach($Requests as $Req) { ?>
+                    <tr>
+                        <td> <?php echo htmlspecialchars($Req["bus"]); ?> </td>
+                        <td> <?php echo htmlspecialchars($Req["issue"]); ?> </td>
+                        <td class="<?php echo $Req["status"] == "Pending" ? "late" : "ok"; ?>"> <?php echo htmlspecialchars($Req["status"]); ?> </td>
+                        <td> <?php echo date("d M Y", strtotime($Req["created_at"])); ?> </td>
+                    </tr>
+                    <?php } ?>
+                    <?php if(count($Requests) == 0) { ?>
+                    <tr>
+                        <td colspan="4"> No maintenance requests yet. </td>
+                    </tr>
+                    <?php } ?>
+                </table>
+            </fieldset>
+
             <div class="footer">
                 <h5> @BusSheba </h5>
             </div>

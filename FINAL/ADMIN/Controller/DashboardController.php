@@ -68,7 +68,3 @@ foreach($Buses as $Item)
     }
 }
 
-if($PendingCount > 0)
-{
-    $Alerts[] = $PendingCount . " new job applications are waiting for review.";
-}

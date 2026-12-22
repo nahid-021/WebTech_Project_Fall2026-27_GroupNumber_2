@@ -65,7 +65,7 @@ require_once __DIR__ . "/../../Controller/RegistrationController.php";
                 <table>
                     <tr>
                         <td> <label for="EmployeeID"> Employee ID </label> </td>
-                        <td> <input type="text" id="EmployeeID" name="EmployeeID" placeholder="Example: EMP-1024" value="<?php echo htmlspecialchars($EmployeeId); ?>" oninput="CheckField('EmployeeID', 'EmployeeID', 'employeeresponse')">
+                        <td> <input type="text" id="EmployeeID" name="EmployeeID" placeholder="Example: 12345" value="<?php echo htmlspecialchars($EmployeeId); ?>" oninput="CheckField('EmployeeID', 'EmployeeID', 'employeeresponse')">
                              <p id="employeeresponse"> <?php echo $EmployeeError; ?> </p> </td>
                     </tr>
 

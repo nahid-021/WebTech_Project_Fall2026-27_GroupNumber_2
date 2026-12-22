@@ -129,6 +129,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 }
 
 $Buses = $db->getAllBuses();
+$Requests = $db->getMaintenanceRequests();
 $Total = count($Buses);
 $AcCount = 0;
 $NonAcCount = 0;
