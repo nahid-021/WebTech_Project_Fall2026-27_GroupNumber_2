@@ -1,9 +1,11 @@
+<?php
+require_once __DIR__ . "/../../Controller/LoginController.php";
+?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
     <head>
         <meta charset="UTF-8">
-        <link rel="stylesheet" href="../Design/style.css">
-        <script src="../JS/Login.js"> </script>
+        <link rel="stylesheet" href="../Design/Style.css">
         <title> Admin Login </title>
         <style>
             body.login{
@@ -51,28 +53,29 @@
 
         <div class="loginhead">
             <img src="../Assets/logo.png" id="logo">
-            <h1> Sign in to BusSheba </h1>
+            <h1> Sign in to Bus Admin </h1>
         </div>
 
-        <form action="dashboard.html" onsubmit="return validateForm()" novalidate>
+        <form method="post" action="">
             <fieldset>
                 <table>
                     <tr>
                         <td> <label for="username">Username</label> </td>
                     </tr>
                     <tr>
-                        <td> <input type="text" id="username" name="username">
-                             <p id="UserError"> </p> </td>
+                        <td> <input type="text" id="username" name="username" value="<?php echo htmlspecialchars($UserName); ?>">
+                             <p> <?php echo $UserNameError; ?> </p> </td>
                     </tr>
                     <tr>
                         <td> <label for="password">Password</label> </td>
                     </tr>
                     <tr>
                         <td> <input type="password" id="password" name="password">
-                             <p id="PassError"> </p> </td>
+                             <p> <?php echo $PasswordError; ?> </p> </td>
                     </tr>
                     <tr>
-                        <td> <p id="LoginError"> </p> </td>
+                        <td> <input type="checkbox" id="remember" name="remember" <?php if($Remember) echo "checked"; ?>> Remember me
+                             <p> <?php echo $Message; ?> </p> </td>
                     </tr>
                     <tr>
                         <td> <input type="submit" value="Sign in"> </td>
@@ -82,7 +85,7 @@
         </form>
 
         <div class="newbox">
-            New to BusSheba? <a href="register.html"> Create an account </a>
+            New to Bus Admin? <a href="register.php"> Create an account </a>
         </div>
 
     </body>
