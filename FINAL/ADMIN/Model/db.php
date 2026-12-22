@@ -4,7 +4,7 @@ class Database{
     private $host = "localhost";
     private $user = "root";
     private $pass = "";
-    private $dbname = "bussheba_shared";
+    private $dbname = "registration";
     private $conn;
 
     public function __construct()
