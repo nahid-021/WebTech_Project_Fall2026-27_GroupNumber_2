@@ -7,9 +7,9 @@ function validateName(string $Name): string
     {
         return "* Please enter your full name";
     }
-    if(strlen($Name) < 6 || strlen($Name) > 100)
+    if(strlen($Name) < 4)
     {
-        return "* Name must be between 6 and 100 characters";
+        return "* Name must be at least 4 characters";
     }
     return "";
 }
@@ -130,9 +130,9 @@ function validatePassword(string $Password): string
     {
         return "* Please enter a password";
     }
-    if(strlen($Password) < 6)
+    if(strlen($Password) < 4)
     {
-        return "* Password must have at least 6 characters";
+        return "* Password must have at least 4 characters";
     }
     return "";
 }
