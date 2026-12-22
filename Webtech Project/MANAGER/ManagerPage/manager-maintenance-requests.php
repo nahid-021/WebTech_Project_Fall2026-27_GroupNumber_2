@@ -21,10 +21,17 @@
 
         <div class="nav-links">
 
-            <a href="manager-dashboard.html">Dashboard</a>
-            <a href="manager-spare-parts.html">Parts</a>
-            <a href="manager-maintenance-requests.html" class="active">Requests</a>
-            <a href="manager-service-history.html">Services</a>
+            <a href="manager-maintenance-requests.php">
+    Maintenance Requests
+</a>
+
+<a href="manager-service-history.php">
+    Service History
+</a>
+
+<a href="manager-spare-parts.php">
+    Spare Parts
+</a>
 
         </div>
 
