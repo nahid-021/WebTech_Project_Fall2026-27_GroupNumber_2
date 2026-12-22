@@ -4,11 +4,6 @@ session_start();
 
 if(empty($_SESSION["logged_in"]))
 {
-    if(isset($_POST["appAction"]))
-    {
-        echo "* Please log in again";
-        exit();
-    }
     header("Location: login.php");
     exit();
 }
@@ -66,6 +61,19 @@ function validateConductor(string $Conductor): string
     return "";
 }
 
+function applicationClass(string $Status): string
+{
+    if($Status == "Approved")
+    {
+        return "ok";
+    }
+    if($Status == "Rejected")
+    {
+        return "none";
+    }
+    return "late";
+}
+
 function yearsText(int $Years): string
 {
     if($Years == 1)
@@ -73,63 +81,6 @@ function yearsText(int $Years): string
         return "1 year";
     }
     return $Years . " years";
-}
-
-if(isset($_POST["appAction"]))
-{
-    $Action = $_POST["appAction"];
-    $Id = (int)($_POST["Id"] ?? 0);
-
-    if($Action != "Approved" && $Action != "Rejected" && $Action != "Delete")
-    {
-        echo "* Invalid action";
-        exit();
-    }
-
-    $db = new Database();
-    $App = $db->getApplication($Id);
-
-    if(!$App)
-    {
-        echo "* Application not found";
-        exit();
-    }
-    if($Action == "Delete")
-    {
-        if($App["status"] == "Pending")
-        {
-            echo "* Approve or reject this application before deleting it";
-            exit();
-        }
-        if(!$db->deleteApplication($Id))
-        {
-            echo "* Delete failed. Please try again";
-            exit();
-        }
-        echo htmlspecialchars($App["applicant"]) . "'s application has been deleted.";
-        exit();
-    }
-    if($App["status"] != "Pending")
-    {
-        echo "* This application was already processed";
-        exit();
-    }
-    if(!$db->updateApplicationStatus($Id, $Action))
-    {
-        echo "* Update failed. Please try again";
-        exit();
-    }
-
-    $Name = htmlspecialchars($App["applicant"]);
-    if($Action == "Approved")
-    {
-        echo $Name . "'s application has been approved. Login details will be sent to the applicant.";
-    }
-    else
-    {
-        echo $Name . "'s application has been rejected.";
-    }
-    exit();
 }
 
 $Trip = $Driver = $Conductor = "";

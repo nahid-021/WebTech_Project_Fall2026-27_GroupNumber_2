@@ -39,6 +39,19 @@ function tripClass(string $Status): string
     return "none";
 }
 
+function validateTripId(string $TripId): string
+{
+    if($TripId == "")
+    {
+        return "* Please select a trip to cancel";
+    }
+    if(!ctype_digit($TripId))
+    {
+        return "* Please select a valid trip";
+    }
+    return "";
+}
+
 function validateDirection(string $Direction): string
 {
     if($Direction == "")
@@ -134,10 +147,41 @@ if(isset($_POST["checkTrips"]))
 $Direction = $Time = $Bus = $Driver = $Conductor = "";
 $DirectionError = $TimeError = $BusError = $DriverError = $ConductorError = "";
 $Message = "";
+$TripId = $CancelError = $CancelMessage = "";
 
 $db = new Database();
 
-if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
+if(isset($_POST["cancelTrip"]))
+{
+    $TripId = trim($_POST["TripId"] ?? "");
+    $CancelError = validateTripId($TripId);
+
+    if($CancelError == "")
+    {
+        $TripRow = $db->getTrip((int)$TripId);
+
+        if(!$TripRow)
+        {
+            $CancelError = "* Selected trip was not found";
+        }
+        else
+        {
+            $TripText = date("h:i A", strtotime($TripRow["depart_time"])) . " " . $TripRow["direction"] . " (" . $TripRow["bus_no"] . ")";
+
+            if($db->cancelTrip($TripRow["id"], $TripRow["driver_id"], $TripRow["conductor_id"]))
+            {
+                $CancelMessage = "Cancelled the " . $TripText . " trip. Its driver and conductor are available again.";
+                $TripId = "";
+            }
+            else
+            {
+                $CancelError = "* Cancel failed. Please try again";
+            }
+        }
+    }
+}
+
+if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && !isset($_POST["cancelTrip"]))
 {
     $Direction = $_POST["Direction"] ?? "";
     $Time = $_POST["Time"] ?? "";

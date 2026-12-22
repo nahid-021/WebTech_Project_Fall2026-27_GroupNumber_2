@@ -142,6 +142,28 @@ require_once __DIR__ . "/../../Controller/TimetableController.php";
                 </fieldset>
             </form>
 
+            <form method="post" action="" onsubmit="return confirm('Cancel this trip?')">
+                <fieldset>
+                    <legend> Cancel a Trip </legend>
+                    <table>
+                        <tr>
+                            <td> <label for="TripId"> Trip </label> </td>
+                            <td> <select id="TripId" name="TripId">
+                                     <option value=""> Select Trip </option>
+                                     <?php foreach($Trips as $Item) { ?>
+                                     <option value="<?php echo $Item["id"]; ?>" <?php if($TripId == $Item["id"]) echo "selected"; ?>> <?php echo date("h:i A", strtotime($Item["depart_time"])); ?> <?php echo htmlspecialchars($Item["direction"]); ?> (<?php echo htmlspecialchars($Item["bus_no"]); ?>) </option>
+                                     <?php } ?>
+                                 </select>
+                                 <p id="CancelError"> <?php echo $CancelError; ?> </p> </td>
+                        </tr>
+                    </table>
+
+                    <br>
+                    <input type="submit" name="cancelTrip" value="Cancel Trip">
+                    <h3 class="ok" id="CancelResult"> <?php echo htmlspecialchars($CancelMessage); ?> </h3>
+                </fieldset>
+            </form>
+
             <div class="footer">
                 <h5> @BusSheba </h5>
             </div>

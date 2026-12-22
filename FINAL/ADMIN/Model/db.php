@@ -121,35 +121,21 @@ class Database{
         return $applications;
     }
 
-    public function getApplication($id)
+    public function getMaintenanceRequests()
     {
-        $sql = "SELECT id, applicant, status FROM applications WHERE id = ?";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("i", $id);
-        $stmt->execute();
-        $application = $stmt->get_result()->fetch_assoc();
-        $stmt->close();
-        return $application;
-    }
-
-    public function updateApplicationStatus($id, $status)
-    {
-        $sql = "UPDATE applications SET status = ? WHERE id = ?";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("si", $status, $id);
-        $success = $stmt->execute();
-        $stmt->close();
-        return $success;
-    }
-
-    public function deleteApplication($id)
-    {
-        $sql = "DELETE FROM applications WHERE id = ?";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("i", $id);
-        $success = $stmt->execute();
-        $stmt->close();
-        return $success;
+        $requests = [];
+        $check = $this->conn->query("SHOW TABLES LIKE 'maintenance_requests'");
+        if($check->num_rows == 0)
+        {
+            return $requests;
+        }
+        $sql = "SELECT bus, issue, status, created_at FROM maintenance_requests ORDER BY created_at DESC, id DESC LIMIT 10";
+        $result = $this->conn->query($sql);
+        while($row = $result->fetch_assoc())
+        {
+            $requests[] = $row;
+        }
+        return $requests;
     }
 
     public function getAllTrips($byTime = false)
@@ -179,6 +165,27 @@ class Database{
         $trip = $stmt->get_result()->fetch_assoc();
         $stmt->close();
         return $trip;
+    }
+
+    public function cancelTrip($id, $driverId, $conductorId)
+    {
+        $sql = "DELETE FROM trips WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+        $done = $stmt->execute();
+        $stmt->close();
+
+        if(!$done)
+        {
+            return false;
+        }
+
+        $sql = "UPDATE staff SET status = 'Available', assignment = NULL WHERE id = ? OR id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ii", $driverId, $conductorId);
+        $done = $stmt->execute();
+        $stmt->close();
+        return $done;
     }
 
     public function getStaffMember($id)

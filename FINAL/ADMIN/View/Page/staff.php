@@ -6,7 +6,6 @@ require_once __DIR__ . "/../../Controller/StaffController.php";
     <head>
         <meta charset="UTF-8">
         <link rel="stylesheet" href="../Design/style.css">
-        <script src="../JS/Staff.js"></script>
         <title> Staff </title>
     </head>
 
@@ -129,29 +128,18 @@ require_once __DIR__ . "/../../Controller/StaffController.php";
                         <th> License No. </th>
                         <th> Date Applied </th>
                         <th> Status </th>
-                        <th> Action </th>
                     </tr>
                     <?php foreach($Applications as $App) { ?>
-                    <tr id="AppRow<?php echo $App["id"]; ?>">
+                    <tr>
                         <td> <?php echo htmlspecialchars($App["applicant"]); ?> </td>
                         <td> <?php echo htmlspecialchars($App["position"]); ?> </td>
                         <td> <?php echo yearsText($App["experience_years"]); ?> </td>
                         <td> <?php echo htmlspecialchars($App["license_no"]); ?> </td>
                         <td> <?php echo date("d M Y", strtotime($App["date_applied"])); ?> </td>
-                        <?php if($App["status"] == "Pending") { ?>
-                        <td id="AppStatus<?php echo $App["id"]; ?>"> Pending </td>
-                        <td id="AppAction<?php echo $App["id"]; ?>">
-                            <input type="button" class="approve" value="Approve" onclick="UpdateApplication(<?php echo $App["id"]; ?>, 'Approved')">
-                            <input type="button" class="reject" value="Reject" onclick="UpdateApplication(<?php echo $App["id"]; ?>, 'Rejected')">
-                        </td>
-                        <?php } else { ?>
-                        <td class="<?php echo $App["status"] == "Approved" ? "ok" : "none"; ?>"> <?php echo htmlspecialchars($App["status"]); ?> </td>
-                        <td> <input type="button" class="reject" value="Delete" onclick="UpdateApplication(<?php echo $App["id"]; ?>, 'Delete')"> </td>
-                        <?php } ?>
+                        <td class="<?php echo applicationClass($App["status"]); ?>"> <?php echo htmlspecialchars($App["status"]); ?> </td>
                     </tr>
                     <?php } ?>
                 </table>
-                <h3 class="ok" id="AppResult"> </h3>
             </fieldset>
 
             <fieldset>
