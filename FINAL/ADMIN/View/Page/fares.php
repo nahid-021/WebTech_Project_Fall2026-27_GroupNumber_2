@@ -6,7 +6,6 @@ require_once __DIR__ . "/../../Controller/FaresController.php";
     <head>
         <meta charset="UTF-8">
         <link rel="stylesheet" href="../Design/style.css">
-        <script src="../JS/Fares.js"></script>
         <title> Fares </title>
     </head>
 
@@ -70,7 +69,7 @@ require_once __DIR__ . "/../../Controller/FaresController.php";
                     <table>
                         <tr>
                             <td> <label for="Route"> Route </label> </td>
-                            <td> <select id="Route" name="Route" onchange="PreviewFare()">
+                            <td> <select id="Route" name="Route">
                                      <option value=""> Select Route </option>
                                      <?php foreach($Fares as $Item) { ?>
                                      <option value="<?php echo $Item["id"]; ?>" <?php if($Route == $Item["id"]) echo "selected"; ?>> <?php echo htmlspecialchars($Item["route"] . " - " . $Item["destination"]); ?> </option>
@@ -81,22 +80,21 @@ require_once __DIR__ . "/../../Controller/FaresController.php";
 
                         <tr>
                             <td> <label> Bus Type </label> </td>
-                            <td> <input type="radio" id="AC" name="Type" value="AC" onclick="PreviewFare()" <?php if($Type == "AC") echo "checked"; ?>> AC
-                                 <input type="radio" id="NonAC" name="Type" value="Non-AC" onclick="PreviewFare()" <?php if($Type == "Non-AC") echo "checked"; ?>> Non-AC
+                            <td> <input type="radio" id="AC" name="Type" value="AC" <?php if($Type == "AC") echo "checked"; ?>> AC
+                                 <input type="radio" id="NonAC" name="Type" value="Non-AC" <?php if($Type == "Non-AC") echo "checked"; ?>> Non-AC
                                  <p id="TypeError"> <?php echo $TypeError; ?> </p> </td>
                         </tr>
 
                         <tr>
                             <td> <label> Change </label> </td>
-                            <td> <input type="radio" id="Increase" name="Change" value="Increase" onclick="PreviewFare()" <?php if($Change == "Increase") echo "checked"; ?>> Increase
-                                 <input type="radio" id="Decrease" name="Change" value="Decrease" onclick="PreviewFare()" <?php if($Change == "Decrease") echo "checked"; ?>> Decrease
+                            <td> <input type="radio" id="Increase" name="Change" value="Increase" <?php if($Change == "Increase") echo "checked"; ?>> Increase
+                                 <input type="radio" id="Decrease" name="Change" value="Decrease" <?php if($Change == "Decrease") echo "checked"; ?>> Decrease
                                  <p id="ChangeError"> <?php echo $ChangeError; ?> </p> </td>
                         </tr>
 
                         <tr>
                             <td> <label for="Percent"> Percentage (%) </label> </td>
-                            <td> <input type="number" id="Percent" name="Percent" placeholder="Between 1 and 50" value="<?php echo htmlspecialchars($Percent); ?>" oninput="PreviewFare()">
-                                 <span id="FarePreview"> </span>
+                            <td> <input type="number" id="Percent" name="Percent" placeholder="No more than 50 :<" value="<?php echo htmlspecialchars($Percent); ?>">
                                  <p id="PercentError"> <?php echo $PercentError; ?> </p> </td>
                         </tr>
 

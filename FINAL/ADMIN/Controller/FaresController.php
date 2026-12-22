@@ -4,11 +4,6 @@ session_start();
 
 if(empty($_SESSION["logged_in"]))
 {
-    if(isset($_POST["checkFare"]))
-    {
-        echo "* Please log in again";
-        exit();
-    }
     header("Location: login.php");
     exit();
 }
@@ -103,51 +98,6 @@ function validateEffectiveDate(string $Date): string
         return "* Please enter a valid date";
     }
     return "";
-}
-
-if(isset($_POST["checkFare"]))
-{
-    $Route = trim($_POST["Route"] ?? "");
-    $Type = $_POST["Type"] ?? "";
-    $Change = $_POST["Change"] ?? "";
-    $Percent = trim($_POST["Percent"] ?? "");
-    $Info = "";
-
-    if($Route != "" && $Type != "" && $Change != "" && $Percent != "")
-    {
-        $Info = validateRoute($Route);
-        if($Info == "")
-        {
-            $Info = validateType($Type);
-        }
-        if($Info == "")
-        {
-            $Info = validateChange($Change);
-        }
-        if($Info == "")
-        {
-            $Info = validatePercent($Percent);
-        }
-        if($Info == "")
-        {
-            $db = new Database();
-            $Row = $db->getFare((int)$Route);
-
-            if($Row)
-            {
-                $Old = $Type == "AC" ? (int)$Row["ac_fare"] : (int)$Row["non_ac_fare"];
-                $New = calculateFare($Old, $Change, (int)$Percent);
-                $Info = "Current fare Tk " . $Old . ", new fare Tk " . $New;
-            }
-            else
-            {
-                $Info = "* Route not found";
-            }
-        }
-    }
-
-    echo $Info;
-    exit();
 }
 
 $Route = $Type = $Change = $Percent = $Reason = $EffectiveDate = "";
