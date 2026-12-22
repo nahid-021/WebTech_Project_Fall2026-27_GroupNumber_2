@@ -319,6 +319,39 @@ public function getBusDetails($BusNo, $Date)
     return $Bus;
 }
 
+public function getAvailableSeats($BusNo, $Date)
+{
+    $sql = "SELECT
+                buses.seats - COALESCE(
+                    (SELECT SUM(bookings.seats)
+                     FROM bookings
+                     WHERE bookings.bus_no = buses.bus_no
+                     AND bookings.journey_date = fares.last_updated), 0
+                ) AS available_seats
+            FROM buses
+            INNER JOIN trips
+                ON buses.bus_no = trips.bus_no
+            INNER JOIN fares
+                ON trips.direction = CONCAT(fares.route, ' to ', fares.destination)
+            WHERE buses.bus_no = ?
+                AND fares.last_updated = ?
+                AND trips.status IN ('On Time', 'Delayed')";
+
+    $stmt = $this->conn->prepare($sql);
+
+    $stmt->bind_param("ss", $BusNo, $Date);
+
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+
+    $Bus = $result->fetch_assoc();
+
+    $stmt->close();
+
+    return $Bus;
+}
+
 
 public function getAllBuses()
 {

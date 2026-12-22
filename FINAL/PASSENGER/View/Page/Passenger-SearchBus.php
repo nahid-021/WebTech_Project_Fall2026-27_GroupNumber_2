@@ -8,6 +8,7 @@ require_once __DIR__ . "/../../Controller/SearchBusController.php";
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="../Design/Passenger-SearchBus.css">
+    <script src="../JS/Passenger-CheckSeats.js"></script>
     <title>Search Buses</title>
 </head>
 
@@ -93,9 +94,11 @@ require_once __DIR__ . "/../../Controller/SearchBusController.php";
                                 </p>
 
                                 <p>
-    Seats Available:
-    <?php echo htmlspecialchars($Bus["available_seats"]); ?>
-</p>
+                                    Seats Available:
+                                    <span id="seats-<?php echo htmlspecialchars($Bus["bus_no"]); ?>">
+                                        <?php echo htmlspecialchars($Bus["available_seats"]); ?>
+                                    </span>
+                                </p>
 
                                 <p>
                                     Ticket Price:
@@ -126,6 +129,14 @@ require_once __DIR__ . "/../../Controller/SearchBusController.php";
                             </form>
 
                         </div>
+
+                        <script>
+                            CheckSeats(
+                                "<?php echo htmlspecialchars($Bus["bus_no"], ENT_QUOTES); ?>",
+                                "<?php echo htmlspecialchars($Bus["last_updated"], ENT_QUOTES); ?>",
+                                "seats-<?php echo htmlspecialchars($Bus["bus_no"], ENT_QUOTES); ?>"
+                            );
+                        </script>
 
                         <?php
                     }

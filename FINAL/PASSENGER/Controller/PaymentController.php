@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -6,6 +7,7 @@ require_once __DIR__ . "/../Model/db.php";
 
 $Bus = null;
 $TicketPrice = 0;
+$Message = "";
 
 if(empty($_SESSION["loged_in"]))
 {
@@ -18,29 +20,62 @@ if($_SERVER["REQUEST_METHOD"] == "POST")
     $BusNo = trim($_POST["bus_no"] ?? "");
     $Date = trim($_POST["date"] ?? "");
     $Seats = (int)($_POST["seats"] ?? 0);
+    $PaymentMethod = trim($_POST["payment"] ?? "");
 
-    if($BusNo != "" && $Date != "" && $Seats >= 1 && $Seats <= 4)
+    if($PaymentMethod == "")
     {
-        $db = new Database();
-
-        $Bus = $db->getBusDetails($BusNo, $Date);
-
-        if($Bus && $Seats <= (int)$Bus["available_seats"])
+        $Message = "*Please select a payment method.";
+    }
+    else if($BusNo != "" && $Date != "" && $Seats >= 1 && $Seats <= 4)
+    {
+        if($PaymentMethod == "Online Payment" || $PaymentMethod == "Pay at Counter")
         {
-            $TicketPrice = $Bus["ticket_price"];
-            $TotalPrice = $TicketPrice * $Seats;
+            $db = new Database();
 
-            $PassengerName = $_SESSION["name"];
+            $Bus = $db->getBusDetails($BusNo, $Date);
 
-            if($db->createBooking($PassengerName, $BusNo, $Date, $Seats, $TotalPrice))
+            if($Bus && $Seats <= (int)$Bus["available_seats"])
             {
-                header("Location: /WebTech_Project_Fall2026-27_GroupNumber_2/FINAL/PASSENGER/View/Page/Passenger-MyTicket.php");
-                exit();
+                $TicketPrice = $Bus["ticket_price"];
+                $TotalPrice = $TicketPrice * $Seats;
+
+                $PassengerName = $_SESSION["name"];
+
+                if($db->createBooking($PassengerName, $BusNo, $Date, $Seats, $TotalPrice))
+                {
+                    header("Location: /WebTech_Project_Fall2026-27_GroupNumber_2/FINAL/PASSENGER/View/Page/Passenger-MyTicket.php");
+                    exit();
+                }
+                else
+                {
+                    $Message = "Booking could not be completed.";
+                }
+            }
+            else
+            {
+                $Message = "Booking could not be completed. Not enough seats available.";
             }
         }
+        else
+        {
+            $Message = "Please select a valid payment method.";
+        }
+    }
+    else
+    {
+        $Message = "Booking could not be completed.";
     }
 
-    $Message = "Booking could not be completed. Not enough seats available.";
+    if($Bus == null && $BusNo != "" && $Date != "")
+    {
+        $db = new Database();
+        $Bus = $db->getBusDetails($BusNo, $Date);
+
+        if($Bus)
+        {
+            $TicketPrice = $Bus["ticket_price"];
+        }
+    }
 }
 else if(isset($_GET["bus_no"]) && isset($_GET["date"]))
 {
